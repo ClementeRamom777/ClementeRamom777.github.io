@@ -256,7 +256,7 @@ body {
   font-size: 9.8pt;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0;     /* espacamento quebrava 'EXPERIENCIA' na leitura por ATS */
   border-bottom: 0.9pt solid #000;
   padding-bottom: 1pt;
   margin-bottom: 2.4pt;

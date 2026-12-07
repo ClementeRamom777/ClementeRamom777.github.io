@@ -5,7 +5,7 @@
 Barueri, SP · ramomsiqueira2000@hotmail.com · (11) 99120-9431
 linkedin.com/in/ramom-clemente · github.com/ClementeRamom777 · clementeramom777.github.io
 
-Conclusão prevista: 2028.2 · Disponibilidade: 6h diárias · São Paulo e região · Presencial / Híbrido / Remoto
+Previsão de conclusão: dez/2028 · Disponibilidade: 6h diárias · São Paulo e região · Presencial / Híbrido / Remoto
 
 ---
 
@@ -52,7 +52,7 @@ Quase cinco anos na indústria gráfica, do chão de produção à área de sist
 
 ## FORMAÇÃO ACADÊMICA
 
-**Tecnologia em Jogos Digitais (CST)** · UNINTER · *jul/2026 – 2028.2*
+**Tecnologia em Jogos Digitais (CST) — em andamento** · UNINTER · *jul/2026 – dez/2028*
 - Lógica e algoritmos, orientação a objetos, banco de dados relacional, desenvolvimento web e métodos ágeis
 
 **Aprendizagem Industrial — Produção Gráfica / Pré-impressão e Imagem Digital** · SENAI "José Ephim Mindlin" · *jun/2021 – jun/2023*
@@ -77,8 +77,8 @@ Quase cinco anos na indústria gráfica, do chão de produção à área de sist
 
 ---
 
-## CERTIFICAÇÕES — 33 concluídas (Alura, Hashtag Treinamentos e SENAI)
+## CERTIFICAÇÕES (33 concluídas)
 
 - **Hashtag Treinamentos:** Excel Avançado — Análise de Dados (57h) · Excel Intermediário (23h)
 - **Alura:** Lógica de Programação · SQL · HTML e CSS · Git e GitHub · Linux · C# e .NET
-- **Em andamento:** Formação Dev Full Stack com IA (Alura) · Python · Fundamentos de redes (CiberEducação Cisco)
+- **Em andamento:** Formação Dev Full Stack com IA (Alura) · Python
