@@ -3,647 +3,444 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ramom Clemente — Desenvolvedor | Analista de Sistemas | Automação Industrial e de Processos</title>
-<meta name="description" content="Desenvolvedor Python e Analista de Sistemas focado em automação industrial e de processos. Quase cinco anos de indústria gráfica, do chão de fábrica à análise de sistemas.">
+<title>Ramom Clemente · Desenvolvedor Python</title>
+<meta name="description" content="Ramom Clemente, desenvolvedor Python com quase cinco anos de indústria gráfica. Ferramentas que recebem dado bagunçado, validam e mostram o que deu errado.">
+<script>
+  // aplica o tema antes de desenhar a pagina: escolha salva, senao a do sistema
+  (function(){
+    var t = null;
+    try { t = localStorage.getItem('tema'); } catch (e) {}
+    if (t !== 'claro' && t !== 'escuro') {
+      t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+    }
+    document.documentElement.setAttribute('data-tema', t);
+  })();
+</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#070b0d;--bg-2:#0b1215;--surface:#0e1719;
-    --line:#17282a;--line-2:#1e3a33;
-    --green:#29e07f;--green-dim:#1f8f4e;
-    --txt:#e7efea;--txt-2:#9fb3a8;--txt-3:#6f857b;
-    --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
-    --sans:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
-    --display:'Archivo',var(--sans);
-    --max:1080px;
+    --bg:#fafaf7;
+    --txt:#16181a;
+    --txt-2:#4f5358;
+    --line:rgba(22,24,26,.14);
+    --accent:#0b6b3a;
+    /* pedra clara com um veu da cor de fundo por cima, para o texto continuar legivel */
+    --fundo:linear-gradient(rgba(250,250,247,.45),rgba(250,250,247,.45)),url(fundo_pedra_clara.jpg);
+    --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+    --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+    color-scheme:light;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:inherit;text-decoration:none}
-  h1,h2,h3{font-family:var(--display)}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-
-  .skip{position:absolute;left:-9999px;top:0;z-index:100;font-family:var(--mono);font-size:13px;padding:10px 16px;background:var(--green);color:#04120a;border-radius:0 0 8px 0;font-weight:600}
-  .skip:focus{left:0}
-
-  header{position:sticky;top:0;z-index:50;background:rgba(7,11,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
-  .brand{font-family:var(--mono);font-weight:500;letter-spacing:.1em;font-size:14px;flex-shrink:0;color:var(--txt)}
-  .brand span{color:var(--green)}
-  .nav-links{display:flex;gap:24px;align-items:center}
-  .nav-links a{font-size:14px;color:var(--txt-2);transition:color .2s;white-space:nowrap}
-  .nav-links a:hover{color:var(--green)}
-  .langs{display:flex;border:1px solid var(--line-2);border-radius:7px;overflow:hidden;flex-shrink:0}
-  .lang{font-family:var(--mono);font-size:11.5px;background:transparent;color:var(--txt-3);padding:6px 10px;border:0;cursor:pointer;transition:.2s;letter-spacing:.06em}
-  .lang:hover{color:var(--green)}
-  .lang.active{background:var(--green);color:#04120a;font-weight:600}
-  .menu-btn{display:none;background:none;border:0;color:var(--txt);font-size:22px;cursor:pointer}
-
-  .hero{position:relative;padding:104px 0 92px;overflow:hidden;border-top:0}
-  .hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-  .hero .wrap{position:relative;z-index:2}
-  .hero-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:48px;align-items:center}
-  .kicker{font-family:var(--mono);font-size:13px;color:var(--green);letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
-  .hero h1{font-size:clamp(32px,5vw,54px);line-height:1.12;font-weight:700;letter-spacing:-.02em}
-  .hero h1 em{font-style:normal;color:var(--green)}
-  .hero p.lead{margin-top:22px;max-width:62ch;color:var(--txt-2);font-size:clamp(15px,1.5vw,17px)}
-  .motto{margin-top:26px;font-family:var(--mono);font-size:13px;color:var(--txt-3);border-left:2px solid var(--green-dim);padding-left:14px}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-  .btn{font-family:var(--mono);font-size:13.5px;letter-spacing:.03em;padding:12px 20px;border-radius:8px;border:1px solid var(--line-2);color:var(--txt);transition:.2s;display:inline-flex;align-items:center;gap:8px}
-  .btn:hover{border-color:var(--green);color:var(--green);transform:translateY(-1px)}
-  .ico{width:15px;height:15px;flex-shrink:0;fill:currentColor}
-  .ico-l{width:15px;height:15px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .btn.primary{background:var(--green);color:#04120a;border-color:var(--green);font-weight:600}
-  .btn.primary:hover{background:#3ff294;color:#04120a;box-shadow:0 0 20px rgba(41,224,127,.4)}
-  .focus{background:rgba(14,23,25,.72);border:1px solid var(--line-2);border-radius:14px;padding:26px;backdrop-filter:blur(6px)}
-  .focus h3{font-family:var(--mono);font-size:12px;color:var(--green);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
-  .focus p{color:var(--txt-2);font-size:14px;margin-bottom:18px}
-  .focus ul{list-style:none;display:flex;flex-direction:column;gap:10px}
-  .focus li{color:var(--txt);font-size:14px;padding-left:18px;position:relative}
-  .focus li::before{content:'▸';position:absolute;left:0;color:var(--green)}
-
-  section{padding:84px 0;border-top:1px solid var(--line)}
-  .sec-head{margin-bottom:44px}
-  .sec-num{font-family:var(--mono);font-size:12px;color:var(--green);letter-spacing:.16em}
-  .sec-head h2{font-size:clamp(24px,3.4vw,32px);font-weight:600;margin-top:8px;letter-spacing:-.01em}
-  .sec-head p{color:var(--txt-2);margin-top:12px;max-width:70ch}
-
-  .about{display:grid;grid-template-columns:1.25fr .85fr;gap:44px;align-items:start}
-  .about p{color:var(--txt-2);margin-bottom:16px}
-  .about strong{color:var(--txt);font-weight:600}
-  .facts{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
-  .fact{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
-  .fact:last-child{border-bottom:0}
-  .fact dt{font-family:var(--mono);font-size:12px;color:var(--txt-3);letter-spacing:.05em}
-  .fact dd{font-size:13.5px;text-align:right;color:var(--txt)}
-
-  .tl{position:relative;padding-left:26px}
-  .tl::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line-2)}
-  .tl-item{position:relative;padding-bottom:30px}
-  .tl-item:last-child{padding-bottom:0}
-  .tl-item::before{content:'';position:absolute;left:-25px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--green-dim)}
-  .tl-item.now::before{background:var(--green);border-color:var(--green);box-shadow:0 0 0 4px rgba(41,224,127,.15)}
-  .tl-date{font-family:var(--mono);font-size:12px;color:var(--green);letter-spacing:.05em}
-  .tl-role{font-family:var(--display);font-size:17px;font-weight:600;line-height:1.7;margin-top:4px}
-  .tl-org{font-size:14px;color:var(--txt-3);margin-bottom:9px}
-  .tl-item ul{list-style:none;display:flex;flex-direction:column;gap:7px}
-  .tl-item li{color:var(--txt-2);font-size:14.5px;padding-left:16px;position:relative}
-  .tl-item li::before{content:'▸';position:absolute;left:0;color:var(--green-dim)}
-  .tl-more{margin:-8px 0 0}
-  .tl-more a{font-family:var(--mono);font-size:12.5px;color:var(--green);border-bottom:1px solid transparent;transition:.2s}
-  .tl-more a:hover{border-bottom-color:var(--green)}
-  .tl-sub{margin-top:28px;padding-top:26px;border-top:1px dashed var(--line)}
-  .tl-learn{font-family:var(--mono);font-size:12px;color:var(--green);letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
-
-  .stack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-  .stack-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
-  .stack-card h3{font-family:var(--mono);font-size:12px;color:var(--green);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
-  .stack-card.learn h3{color:var(--txt-3)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
-  .chip{font-family:var(--mono);font-size:12px;padding:5px 11px;border-radius:20px;background:rgba(41,224,127,.07);border:1px solid var(--line-2);color:var(--txt-2)}
-  .stack-card.learn .chip{background:rgba(160,180,175,.05);color:var(--txt-3)}
-
-  .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;transition:.25s;position:relative;overflow:hidden}
-  .card:hover{border-color:var(--line-2);transform:translateY(-3px)}
-  .card::after{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:0;transition:.25s}
-  .card:hover::after{opacity:.7}
-  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
-  .card h3{font-size:17px;font-weight:600;line-height:1.35}
-  .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:5px;white-space:nowrap;flex-shrink:0}
-  .tag.dev{background:rgba(255,176,32,.11);color:#ffb020;border:1px solid rgba(255,176,32,.28)}
-  .tag.done{background:rgba(41,224,127,.11);color:var(--green);border:1px solid rgba(41,224,127,.28)}
-  .tag.plan{background:rgba(160,180,175,.09);color:var(--txt-3);border:1px solid var(--line-2)}
-  .card p{color:var(--txt-2);font-size:14.5px;flex-grow:1;margin-bottom:16px}
-  .card .chips{margin-bottom:14px}
-  .card-links{display:flex;gap:16px;font-family:var(--mono);font-size:12.5px}
-  .card-links a{color:var(--green);border-bottom:1px solid transparent;transition:.2s}
-  .card-links a:hover{border-bottom-color:var(--green)}
-  .card-links span{color:var(--txt-3)}
-  .proj-note{margin-top:22px;font-size:13.5px;color:var(--txt-3);max-width:76ch}
-
-  .contact{text-align:center}
-  .contact h2{font-size:clamp(24px,3.4vw,34px);font-weight:600;margin-bottom:14px}
-  .contact p{color:var(--txt-2);max-width:56ch;margin:0 auto 30px}
-
-  footer{border-top:1px solid var(--line);padding:32px 0}
-  .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-  .foot p{font-family:var(--mono);font-size:12px;color:var(--txt-3)}
-
-  @media (max-width:900px){
-    .about{grid-template-columns:1fr}
-    .hero-grid{grid-template-columns:1fr;gap:36px}
-    .hero{padding:72px 0 62px}
-    .nav-links{display:none;position:absolute;top:62px;left:0;right:0;background:var(--bg-2);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px 0}
-    .nav-links.open{display:flex}
-    .nav-links a{padding:12px 24px;width:100%}
-    .menu-btn{display:block}
-    section{padding:64px 0}
+  html[data-tema="escuro"]{
+    --bg:#121416;
+    --txt:#ecebe6;
+    --txt-2:#a9adb1;
+    --line:rgba(236,235,230,.14);
+    --accent:#5cc48d;
+    --fundo:linear-gradient(rgba(14,16,18,.5),rgba(14,16,18,.5)),url(fundo_pedra_escura.jpg);
+    color-scheme:dark;
   }
-  .card-img{width:100%;border-radius:8px;border:1px solid #1c2a24;margin:14px 0 2px;display:block}
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{color:var(--txt);font-family:var(--sans);font-size:17px;line-height:1.6}
+  /* fundo de pedra fixo: a pagina rola, a pedra fica parada */
+  body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--fundo);background-size:cover;background-position:center}
+  img{max-width:100%;height:auto;display:block}
+
+  a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+  a:hover{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  .skip{position:absolute;left:-999px;top:8px;background:var(--txt);color:var(--bg);padding:6px 12px}
+  .skip:focus{left:8px}
+
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+
+  /* ------------------------------------------------------------ topo */
+  header{border-bottom:1px solid var(--line)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
+  .brand{font-weight:600;text-decoration:none;letter-spacing:.01em}
+  .nav{display:flex;gap:28px;list-style:none;font-size:15px}
+  .nav a{text-decoration:none;color:var(--txt-2)}
+  .nav a:hover{color:var(--txt)}
+  .ctrl{display:flex;align-items:center;gap:16px}
+  .langs{display:flex;align-items:center;gap:2px;font-size:14px}
+  .sep{color:var(--line);user-select:none}
+  .lang{background:none;border:0;font:inherit;color:var(--txt-2);cursor:pointer;padding:4px 6px}
+  .lang[aria-pressed="true"]{color:var(--txt);font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+  .tema{background:none;border:0;border-radius:6px;color:var(--txt-2);cursor:pointer;padding:6px;display:flex;line-height:0}
+  .tema:hover{color:var(--txt)}
+  .tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  /* claro mostra a lua (vai para o escuro); escuro mostra o sol (volta para o claro) */
+  .ico-sol{display:none}
+  html[data-tema="escuro"] .ico-sol{display:block}
+  html[data-tema="escuro"] .ico-lua{display:none}
+
+  /* ------------------------------------------------------------ abertura */
+  .hero{padding:96px 0 80px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:14px;color:var(--txt-2);letter-spacing:.04em;margin-bottom:20px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,6vw,64px);line-height:1.08;letter-spacing:-.015em;max-width:20ch}
+  .lead{font-size:20px;line-height:1.55;color:var(--txt-2);max-width:56ch;margin-top:28px}
+  .links{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:36px;font-weight:500}
+  .status{margin-top:28px;font-size:14px;color:var(--txt-2)}
+
+  /* ------------------------------------------------------------ secoes */
+  .sec{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:72px 0;border-bottom:1px solid var(--line)}
+  .sec-label{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.3}
+  .sec-body{max-width:720px;min-width:0}
+  .sec-body > p + p{margin-top:18px}
+  .muted{color:var(--txt-2)}
+
+  /* ------------------------------------------------------------ projetos */
+  .proj + .proj{margin-top:64px;padding-top:64px;border-top:1px solid var(--line)}
+  .proj h3{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.2;margin-bottom:12px}
+  .proj-img{margin:24px 0;border:1px solid var(--line);border-radius:4px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:28px 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);list-style:none}
+  .stat-n{display:block;font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.1}
+  .stat-l{display:block;font-size:14px;color:var(--txt-2);margin-top:4px}
+  .notas{margin-top:20px;padding-left:18px;color:var(--txt-2);font-size:16px}
+  .notas li + li{margin-top:6px}
+  .stack{font-size:15px;color:var(--txt-2);margin-top:20px}
+  .proj-link{display:inline-block;margin-top:14px;font-weight:500}
+  .proj-note{margin-top:56px;font-size:15px;color:var(--txt-2)}
+
+  /* ------------------------------------------------------------ trajetoria */
+  .rows{list-style:none}
+  .row{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+  .row:first-child{border-top:0;padding-top:0}
+  .when{font-size:15px;color:var(--txt-2);white-space:nowrap}
+  .what strong{font-weight:600}
+  .org{color:var(--txt-2)}
+  .row ul{margin-top:10px;padding-left:18px;color:var(--txt-2);font-size:16px}
+  .row li + li{margin-top:6px}
+  .sub{font-family:var(--serif);font-weight:600;font-size:18px;margin:48px 0 16px}
+
+  /* ------------------------------------------------------------ contato */
+  .mail{display:inline-block;font-family:var(--serif);font-size:clamp(20px,3.4vw,30px);margin-top:20px;overflow-wrap:anywhere}
+
+  footer{padding:36px 0 48px;font-size:14px;color:var(--txt-2)}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  .motto{font-family:var(--serif);font-style:italic}
+
+  /* ------------------------------------------------------------ telas pequenas */
+  @media (max-width:820px){
+    .sec{grid-template-columns:1fr;gap:20px;padding:56px 0}
+    .nav{display:none}
+    .hero{padding:64px 0 56px}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .wrap{padding:0 20px}
+    .lead{font-size:18px}
+    .row{grid-template-columns:1fr;gap:4px}
+    .stats{grid-template-columns:1fr;gap:14px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<a href="#conteudo" class="skip" data-i18n="skip.link">Pular para o conteúdo</a>
-<svg style="display:none" aria-hidden="true">
-  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></symbol>
-  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3z"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></symbol>
-</svg>
+<a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
+
 <header>
-  <div class="wrap nav">
-    <a href="#conteudo" class="brand">ramom<span>.</span>dev</a>
-    <nav class="nav-links" id="navLinks">
-      <a href="#sobre" data-i18n="nav.about">Sobre</a>
-      <a href="#trajetoria" data-i18n="nav.exp">Trajetória</a>
-      <a href="#stack" data-i18n="nav.stack">Stack</a>
-      <a href="#projetos" data-i18n="nav.projects">Projetos</a>
-      <a href="#contato" data-i18n="nav.contact">Contato</a>
-    </nav>
-    <div style="display:flex;gap:10px;align-items:center">
-      <div class="langs" role="group" aria-label="Idioma">
-        <button class="lang active" data-lang="pt" aria-pressed="true">PT</button>
+  <div class="wrap top">
+    <a class="brand" href="#">Ramom Clemente</a>
+    <ul class="nav">
+      <li><a href="#projetos" data-i18n="nav.proj">Projetos</a></li>
+      <li><a href="#trajetoria" data-i18n="nav.traj">Trajetória</a></li>
+      <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
+    </ul>
+    <div class="ctrl">
+      <div class="langs" role="group" aria-label="Idioma / Language">
+        <button class="lang" data-lang="pt" aria-pressed="true">PT</button>
+        <span class="sep" aria-hidden="true">|</span>
         <button class="lang" data-lang="en" aria-pressed="false">EN</button>
-        <button class="lang" data-lang="es" aria-pressed="false">ES</button>
       </div>
-      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <button class="tema" id="tema" type="button" aria-label="Ativar modo escuro">
+        <svg class="ico-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
     </div>
   </div>
 </header>
 
 <main id="conteudo">
 
-<section class="hero" aria-labelledby="hero-title">
-  <canvas id="grid" aria-hidden="true"></canvas>
-  <div class="wrap hero-grid">
-    <div>
-      <p class="kicker" data-i18n="hero.kicker">Desenvolvedor · Analista de Sistemas</p>
-      <h1 id="hero-title" data-i18n="hero.title">Automação de processos<br><em>e Desenvolvimento web</em></h1>
-      <p class="lead" data-i18n="hero.lead">Transformo rotina manual em processo automatizado e auditável: produção, custos e validação de arquivos. Quase cinco anos de indústria gráfica — do chão de fábrica à análise de sistemas — me ensinaram onde o processo trava. Escrevo em Python, e só publico código que consigo explicar.</p>
-      <p class="motto">SAPERE AUDE — <span data-i18n="hero.motto">ouse saber</span></p>
-      <div class="cta">
-        <a class="btn primary" href="https://www.linkedin.com/in/ramom-clemente" target="_blank" rel="noopener"><svg class="ico"><use href="#i-linkedin"/></svg>LinkedIn</a>
-        <a class="btn" href="https://github.com/ClementeRamom777" target="_blank" rel="noopener"><svg class="ico"><use href="#i-github"/></svg>GitHub</a>
-        <a class="btn" href="CV_Ramom_Siqueira_TI.pdf" target="_blank" rel="noopener"><svg class="ico-l"><use href="#i-doc"/></svg><span data-i18n="hero.cv">Currículo (PDF)</span></a>
-        <a class="btn" href="#contato"><svg class="ico-l"><use href="#i-mail"/></svg><span data-i18n="hero.contact">Contato</span></a>
-      </div>
+  <section class="hero">
+    <div class="wrap">
+      <h1 data-i18n="hero.h">Desenvolvedor Python · Automação de processos</h1>
+      <p class="lead" data-i18n="hero.lead">Quase cinco anos na indústria gráfica, de aprendiz de produção a analista de sistemas. Hoje escrevo em Python as ferramentas que faltavam lá: recebem dado bagunçado, validam e mostram o que deu errado.</p>
+      <p class="links">
+        <a href="CV_Ramom_Siqueira_TI.pdf" target="_blank" rel="noopener" data-i18n="link.cv">Currículo (PDF)</a>
+        <a href="https://github.com/ClementeRamom777" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/ramom-clemente" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:ramomsiqueira2000@hotmail.com">E-mail</a>
+      </p>
+      <p class="status" data-i18n="hero.status">Barueri, SP · Disponível para vaga júnior ou estágio · Início imediato</p>
     </div>
-    <aside class="focus">
-      <h3 data-i18n="focus.h">Foco atual</h3>
-      <p data-i18n="focus.p">Construindo base sólida de desenvolvimento, com IA integrada ao fluxo de trabalho.</p>
-      <ul>
-        <li data-i18n="focus.i1">Desenvolvimento web — JavaScript, React e Java</li>
-        <li data-i18n="focus.i2">IA aplicada ao desenvolvimento</li>
-        <li data-i18n="focus.i3">Python para automação de processos</li>
-      </ul>
-    </aside>
-  </div>
-</section>
+  </section>
 
-<section id="sobre" aria-labelledby="sobre-h">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="sec-num" aria-hidden="true">01</p>
-      <h2 id="sobre-h" data-i18n="about.h">Sobre</h2>
-    </div>
-    <div class="about">
-      <div>
-        <p data-i18n="about.p1">Entrei na indústria gráfica como <strong>aprendiz na produção</strong> e subi degrau por degrau: acabamento, produção, orçamento e, finalmente, <strong>Analista de Sistemas</strong>. Quase cinco anos percorrendo a cadeia inteira antes de começar a programá-la.</p>
-        <p data-i18n="about.p2">Essa trajetória muda o tipo de software que eu escrevo. Ordem de serviço, tempo de setup, refugo, prazo, custo por lote — sei onde o processo trava porque já operei cada etapa dele. Automação boa não nasce de requisito escrito: nasce de quem viveu a dor. E essas dores se repetem em qualquer indústria.</p>
-        <p data-i18n="about.p3">Curso <strong>Tecnologia em Jogos Digitais</strong>, graduação da área de TI cuja grade cobre lógica de programação e algoritmos, orientação a objetos, banco de dados relacional, métodos ágeis e otimização de desempenho — fundamentos que aplico diretamente em automação. Escolhi estudar o que me move, e trato isso como vantagem: quem gosta do que faz aprofunda mais.</p>
-        <p data-i18n="about.p4">Escrevo código pensando em <strong>dado confiável, processo auditável e credencial protegida</strong>: segredo fora do repositório, log de cada decisão, validação explícita de entrada. E só publico o que consigo explicar linha a linha.</p>
-        <p data-i18n="about.p5">Uso <strong>IA como ferramenta de engenharia</strong>, com método declarado: o código inicial é gerado com apoio de IA, depois reescrito à mão e revisado bloco a bloco até eu conseguir explicar cada parte sem consultar nada. As decisões de arquitetura são minhas. Está escrito assim no README de cada projeto — transparência é parte da entrega.</p>
-      </div>
-      <dl class="facts">
-        <div class="fact"><dt data-i18n="facts.loc">Localização</dt><dd>Barueri - São Paulo, Brasil</dd></div>
-        <div class="fact"><dt data-i18n="facts.focus">Foco</dt><dd data-i18n="facts.focusv">Desenvolvimento · Automação · RPA · Pré-impressão</dd></div>
-        <div class="fact"><dt data-i18n="facts.exp">Experiência</dt><dd data-i18n="facts.expv">4 anos e 9 meses em indústria gráfica</dd></div>
-        <div class="fact"><dt data-i18n="facts.edu">Formação</dt><dd data-i18n="facts.eduv">Tec. em Jogos Digitais · Desenvolvimento de Software (cursando)</dd></div>
-        <div class="fact"><dt data-i18n="facts.tech">CAI</dt><dd data-i18n="facts.techv">SENAI — Aprendizagem Industrial Gráfica</dd></div>
-        <div class="fact"><dt data-i18n="facts.lang">Idiomas</dt><dd data-i18n="facts.langv">Português (nativo) · Inglês e Espanhol (básico)</dd></div>
-        <div class="fact"><dt data-i18n="facts.status">Status</dt><dd data-i18n="facts.statusv">Aberto a oportunidades</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
 
-<section id="trajetoria" aria-labelledby="trajetoria-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="sec-num" aria-hidden="true">02</p>
-      <h2 id="trajetoria-h" data-i18n="exp.h">Trajetória</h2>
-      <p data-i18n="exp.p">Do chão de fábrica à análise de sistemas, dentro da mesma indústria.</p>
-    </div>
-    <div class="tl">
+    <section class="sec" id="projetos" aria-labelledby="projetos-h">
+      <h2 class="sec-label" id="projetos-h" data-i18n="sec.proj">Projetos</h2>
+      <div class="sec-body">
 
-      <article class="tl-item now">
-        <p class="tl-date"><time datetime="2024-12">dez 2024</time> — <time datetime="2026-06">jun 2026</time></p>
-        <h3 class="tl-role" data-i18n="exp.r1">Analista de Sistemas Jr.</h3>
-        <p class="tl-org">Gráfica Forma Certa · São Paulo</p>
-        <ul>
-          <li data-i18n="exp.r1a">Manutenção e extensão de fluxos automatizados no Enfocus Switch com ajustes em Python, rotinas no ERP E-calc e relatórios operacionais em Excel.</li>
-        </ul>
-      </article>
-
-      <article class="tl-item">
-        <p class="tl-date"><time datetime="2024-03">mar 2024</time> — <time datetime="2024-12">dez 2024</time></p>
-        <h3 class="tl-role" data-i18n="exp.r2">Assistente de Orçamento</h3>
-        <p class="tl-org">Gráfica Forma Certa · Barueri</p>
-        <ul>
-          <li data-i18n="exp.r2a">Orçamentos e ordens de serviço no ERP, traduzindo especificação comercial em estimativa de custo.</li>
-        </ul>
-      </article>
-
-      <article class="tl-item">
-        <p class="tl-date"><time datetime="2024-01">jan 2024</time> — <time datetime="2024-03">mar 2024</time></p>
-        <h3 class="tl-role" data-i18n="exp.r3">Auxiliar de Acabamento</h3>
-        <p class="tl-org">Gráfica Forma Certa · Barueri</p>
-        <ul>
-          <li data-i18n="exp.r3a">Etapa final da produção, com contato direto com padrão de qualidade e prazo.</li>
-        </ul>
-      </article>
-
-      <article class="tl-item">
-        <p class="tl-date"><time datetime="2023-08">ago 2023</time> — <time datetime="2023-10">out 2023</time></p>
-        <h3 class="tl-role" data-i18n="exp.r4">Assistente de Produção</h3>
-        <p class="tl-org">Antilhas Embalagens &amp; Soluções · São Paulo</p>
-        <ul>
-          <li data-i18n="exp.r4a">Apoio à produção e controle operacional em Excel, no segmento de embalagens.</li>
-        </ul>
-      </article>
-
-      <article class="tl-item">
-        <p class="tl-date"><time datetime="2021-07">jul 2021</time> — <time datetime="2023-06">jun 2023</time></p>
-        <h3 class="tl-role" data-i18n="exp.r5">Assistente de Produção (Aprendiz)</h3>
-        <p class="tl-org">Brasilgráfica S.A. · São Paulo</p>
-        <ul>
-          <li data-i18n="exp.r5a">Dois anos de formação prática em produção gráfica, em paralelo à Aprendizagem Industrial no SENAI.</li>
-        </ul>
-      </article>
-
-      <p class="tl-more"><a href="https://www.linkedin.com/in/ramom-clemente" target="_blank" rel="noopener" data-i18n="exp.more">Detalhes de cada cargo no LinkedIn →</a></p>
-
-      <div class="tl-sub">
-        <p class="tl-learn" data-i18n="exp.learn">Aprendizado contínuo</p>
-
-        <article class="tl-item">
-          <p class="tl-date" data-i18n="exp.d6">em curso</p>
-          <h3 class="tl-role" data-i18n="exp.r6">Tecnologia em Jogos Digitais</h3>
-          <p class="tl-org">UNINTER</p>
-          <ul>
-            <li data-i18n="exp.r6a">Lógica de programação e algoritmos, orientação a objetos, banco de dados relacional, desenvolvimento web, métodos ágeis e otimização de desempenho.</li>
+        <article class="proj">
+          <h3 data-i18n="p1.t">Painel de Produção Industrial</h3>
+          <p data-i18n="p1.d">Pipeline que transforma planilhas de produção sujas em indicadores confiáveis. Os dados são sintéticos, mas a sujeira é real: onze tipos de erro tirados de planilhas de produção, como a mesma máquina escrita de três jeitos, datas em quatro formatos e a mesma ordem digitada duas vezes. Nenhuma linha some sem registro: cada correção e cada rejeição vão para um relatório com o motivo.</p>
+          <img class="proj-img" src="img_painel_producao.png" width="900" height="604" alt="Painel com os indicadores de produção gerados pelo projeto" data-i18n-alt="p1.alt" loading="lazy">
+          <ul class="stats">
+            <li><span class="stat-n">736</span><span class="stat-l" data-i18n="p1.s1">linhas lidas de 3 planilhas, com 6 meses de histórico</span></li>
+            <li><span class="stat-n">42</span><span class="stat-l" data-i18n="p1.s2">linhas rejeitadas, cada uma com o motivo registrado</span></li>
+            <li><span class="stat-n">338</span><span class="stat-l" data-i18n="p1.s3">testes automatizados</span></li>
           </ul>
-        </article>
-        <article class="tl-item">
-          <p class="tl-date" data-i18n="exp.d10">em curso</p>
-          <h3 class="tl-role" data-i18n="exp.r10">Inglês — Programa NEW UBEST</h3>
-          <p class="tl-org">UNINTER</p>
-          <ul>
-            <li data-i18n="exp.r10a">Formação em inglês estruturada em três níveis: Basic, Intermediate e Advanced.</li>
+          <ul class="notas">
+            <li data-i18n="p1.n1">Reprocessar a mesma pasta dez vezes gera exatamente o mesmo banco.</li>
+            <li data-i18n="p1.n2">O painel mostra a própria taxa de erro na leitura dos dados.</li>
+            <li data-i18n="p1.n3">A configuração fica fora do código: renomear uma coluna não exige mexer em Python.</li>
           </ul>
+          <p class="stack">Python · pandas · SQLite · matplotlib · pytest</p>
+          <a class="proj-link" href="https://github.com/ClementeRamom777/painel-producao" target="_blank" rel="noopener" data-i18n="code">Ver o código →</a>
         </article>
 
-        <article class="tl-item">
-          <p class="tl-date" data-i18n="exp.d9">em curso</p>
-          <h3 class="tl-role" data-i18n="exp.r9">Formação Dev Full Stack com IA</h3>
-          <p class="tl-org">Alura</p>
-          <ul>
-           <li data-i18n="exp.r9a">Fundamentos da web, HTML, CSS, JavaScript, React, Java, Spring Boot, APIs e banco de dados, com IA aplicada ao fluxo de desenvolvimento.</li>
-          </ul>
-        </article>
-
-        <article class="tl-item">
-          <p class="tl-date" data-i18n="exp.d8">em curso</p>
-          <h3 class="tl-role" data-i18n="exp.r8">IA aplicada e agentes com Claude</h3>
-          <p class="tl-org">Hashtag Treinamentos</p>
-          <ul>
-            <li data-i18n="exp.r8a">Uso de modelos de linguagem e agentes de IA aplicados a fluxos de trabalho e automação.</li>
-          </ul>
-        </article>
-
-        <article class="tl-item">
-          <p class="tl-date" data-i18n="exp.d7">concluído</p>
-          <h3 class="tl-role" data-i18n="exp.r7">Aprendizagem Industrial Gráfica (CAI)</h3>
-          <p class="tl-org">SENAI "José Ephim Mindlin" · Barueri</p>
-          <ul>
-            <li data-i18n="exp.r7a">Pré-impressão, impressão, acabamento, controle de qualidade e planejamento de produção.</li>
-          </ul>
-        </article>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="stack" aria-labelledby="stack-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="sec-num" aria-hidden="true">03</p>
-      <h2 id="stack-h" data-i18n="stack.h">Stack</h2>
-      <p data-i18n="stack.p">Ferramentas que uso para construir software e transformar processo manual em processo automatizado e auditável.</p>
-    </div>
-    <div class="stack-grid">
-      <div class="stack-card">
-        <h3 data-i18n="stack.c1">Linguagens</h3>
-        <ul class="chips"><li class="chip">Python</li><li class="chip">C#</li><li class="chip">SQL</li><li class="chip">JavaScript</li><li class="chip">HTML · CSS</li></ul>
-      </div>
-      <div class="stack-card">
-        <h3 data-i18n="stack.c2">Banco e planilhas</h3>
-        <ul class="chips"><li class="chip">Excel avançado</li><li class="chip">SQLite</li><li class="chip">openpyxl</li><li class="chip">pandas</li></ul>
-      </div>
-      <div class="stack-card">
-        <h3 data-i18n="stack.c3">Automação</h3>
-        <ul class="chips"><li class="chip">RPA</li><li class="chip">Enfocus Switch</li><li class="chip" data-i18n="stack.sched">Agendamento</li><li class="chip" data-i18n="stack.files">Tratamento de arquivos</li></ul>
-      </div>
-      <div class="stack-card">
-        <h3 data-i18n="stack.c4">Domínio industrial</h3>
-        <ul class="chips"><li class="chip" data-i18n="stack.pre">Pré-impressão</li><li class="chip">Print on Demand</li><li class="chip">ERP E-calc</li><li class="chip" data-i18n="stack.pcp">Planejamento de produção</li></ul>
-      </div>
-      <div class="stack-card">
-        <h3 data-i18n="stack.c5">Engenharia e segurança</h3>
-        <ul class="chips"><li class="chip">Git · GitHub</li><li class="chip" data-i18n="stack.secret">Gestão de segredos</li><li class="chip" data-i18n="stack.logs">Logs auditáveis</li><li class="chip" data-i18n="stack.valid">Validação de entrada</li><li class="chip" data-i18n="stack.doc">Documentação</li></ul>
-      </div>
-      <div class="stack-card">
-        <h3 data-i18n="stack.c7">IA aplicada</h3>
-        <ul class="chips"><li class="chip">Claude · Claude Code</li><li class="chip">Chat GPT · Codex</li><li class="chip" data-i18n="stack.prompt">Engenharia de prompt</li><li class="chip" data-i18n="stack.agents">Agentes de IA</li><li class="chip" data-i18n="stack.aiflow">IA em fluxo de trabalho</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="projetos" aria-labelledby="projetos-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="sec-num" aria-hidden="true">04</p>
-      <h2 id="projetos-h" data-i18n="proj.h">Projetos</h2>
-      <p data-i18n="proj.p">Cada projeto tem as decisões técnicas documentadas no README do repositório.</p>
-    </div>
-    <div class="proj-grid">
-
-      <article class="card">
-        <div class="card-top">
-          <h3 data-i18n="proj.p1t">Painel de Produção Industrial</h3>
-          <span class="tag done" data-i18n="tag.done">concluído</span>
-        </div>
-        <img class="card-img" src="img_painel_producao.png" alt="Painel de Produção Industrial" loading="lazy">
-        <p data-i18n="proj.p1d">Lê planilhas de produção com a sujeira que aparece de verdade — cabeçalho fora de lugar, datas em quatro formatos, nomes de máquina divergentes, duplicatas —, valida, grava em banco e gera painel, relatório Excel e CSV auditável. Execução de referência: 736 linhas lidas, 678 gravadas, 5,71% rejeitadas com motivo registrado — e 338 testes cobrindo as funções críticas de cada camada.</p>
-        <ul class="chips"><li class="chip">Python</li><li class="chip">pandas</li><li class="chip">SQLite</li><li class="chip">matplotlib</li><li class="chip">pytest</li></ul>
-        <div class="card-links"><a href="https://github.com/ClementeRamom777/painel-producao" target="_blank" rel="noopener">GitHub →</a></div>
-      </article>
-
-      <article class="card">
-        <div class="card-top">
+        <article class="proj">
           <h3>Verdão Ops</h3>
-          <span class="tag done" data-i18n="tag.done">concluído</span>
-        </div>
-        <p data-i18n="proj.p4d">Ferramenta de linha de comando que consulta dados do Brasileirão via API: próximos jogos, resultados e classificação. Projeto pessoal com foco em consumo de API, cache local resiliente e proteção de credenciais.</p>
-        <ul class="chips"><li class="chip">Python</li><li class="chip">requests</li><li class="chip">API REST</li><li class="chip">Cache</li></ul>
-        <div class="card-links"><a href="https://github.com/ClementeRamom777/verdao-ops" target="_blank" rel="noopener">GitHub →</a></div>
-      </article>
+          <p data-i18n="p2.d">Central de dados do Palmeiras no terminal: próximos jogos, resultados e classificação do Brasileirão, com relatório em HTML. A API gratuita permite 10 chamadas por minuto, então a ferramenta guarda as respostas em cache e sempre avisa a idade do dado. Se a API cair, mostra o último dado salvo com aviso de desatualização, sem travar.</p>
+          <img class="proj-img" src="img_verdao_ops.png" alt="Classificação do Brasileirão no terminal, com o Palmeiras destacado" data-i18n-alt="p2.alt" loading="lazy" onerror="this.remove()">
+          <ul class="notas">
+            <li data-i18n="p2.n1">O cache foi testado sem internet: ele recebe a função de busca como parâmetro.</li>
+            <li data-i18n="p2.n2">Trocar de time ou de campeonato é editar uma linha de configuração.</li>
+            <li data-i18n="p2.n3">A chave da API fica fora do repositório, e todo erro de rede vira mensagem clara e registro em log.</li>
+          </ul>
+          <p class="stack">Python · requests · rich · API football-data.org</p>
+          <a class="proj-link" href="https://github.com/ClementeRamom777/verdao-ops" target="_blank" rel="noopener" data-i18n="code">Ver o código →</a>
+        </article>
 
-    </div>
-    <p class="proj-note" data-i18n="proj.building">Em construção: Motor de Orçamento de Produção — API que calcula custo e preço de uma ordem a partir da especificação técnica, com regras de negócio em tabela externa.</p>
+        <p class="proj-note" data-i18n="proj.note">Os READMEs explicam as decisões técnicas de cada projeto e como rodá-lo.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="sobre" aria-labelledby="sobre-h">
+      <h2 class="sec-label" id="sobre-h" data-i18n="sec.about">Sobre</h2>
+      <div class="sec-body">
+        <p data-i18n="about.p1">Comecei como aprendiz de produção em 2020 e passei pelo acabamento e pelo orçamento antes de chegar à área de sistemas. Por ter feito o trabalho antes de automatizá-lo, sei como uma ordem de serviço anda pela fábrica e em que ponto ela costuma travar.</p>
+        <p data-i18n="about.p2">Uso IA para escrever código, mas começo pela especificação: escrevo o problema, as regras e o critério de aceite antes da primeira linha, e confiro o resultado fora do programa, com planilha e calculadora. Cada README diz o que foi feito com IA e o que ainda falta.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="trajetoria" aria-labelledby="traj-h">
+      <h2 class="sec-label" id="traj-h" data-i18n="sec.traj">Trajetória</h2>
+      <div class="sec-body">
+        <ol class="rows">
+          <li class="row">
+            <span class="when" data-i18n="d1">dez 2024 – jun 2026</span>
+            <div class="what">
+              <strong data-i18n="r1">Analista de Sistemas Jr.</strong> <span class="org">· Gráfica Forma Certa</span>
+              <ul>
+                <li data-i18n="r1.b1">Script em Python, gerado com IA e validado, que cruzou os códigos de produto da logística com os da automação: cerca de 200 itens sem etiqueta encontrados em duas semanas.</li>
+                <li data-i18n="r1.b2">Automação do controle de reimpressões no Enfocus Switch, testada sem parar a produção e mantida em uso depois da minha saída.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="row">
+            <span class="when" data-i18n="d2">mar 2024 – dez 2024</span>
+            <div class="what">
+              <strong data-i18n="r2">Assistente Orçamentista</strong> <span class="org">· Gráfica Forma Certa</span>
+              <ul>
+                <li data-i18n="r2.b1">Traduzia o pedido do cliente em especificação técnica e estimativa de custo, e abria as ordens de serviço no ERP.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="row">
+            <span class="when" data-i18n="d3">jan 2024 – mar 2024</span>
+            <div class="what"><strong data-i18n="r3">Auxiliar de Acabamento</strong> <span class="org">· Gráfica Forma Certa</span></div>
+          </li>
+          <li class="row">
+            <span class="when" data-i18n="d4">ago 2023 – out 2023</span>
+            <div class="what"><strong data-i18n="r4">Assistente de Produção</strong> <span class="org">· Antilhas Embalagens</span></div>
+          </li>
+          <li class="row">
+            <span class="when" data-i18n="d5">jul 2021 – jun 2023</span>
+            <div class="what"><strong data-i18n="r5">Assistente de Produção (Aprendiz)</strong> <span class="org">· Brasilgráfica S.A.</span></div>
+          </li>
+          <li class="row">
+            <span class="when" data-i18n="d6">fev 2020 – mar 2021</span>
+            <div class="what"><strong data-i18n="r5">Assistente de Produção (Aprendiz)</strong> <span class="org">· Espro</span></div>
+          </li>
+        </ol>
+
+        <h3 class="sub" data-i18n="sec.edu">Formação</h3>
+        <ol class="rows">
+          <li class="row">
+            <span class="when" data-i18n="e1.d">jul 2026 – dez 2028</span>
+            <div class="what"><strong data-i18n="e1">Tecnologia em Jogos Digitais (CST)</strong> <span class="org" data-i18n="e1.o">· UNINTER, em curso</span></div>
+          </li>
+          <li class="row">
+            <span class="when" data-i18n="e2.d">jun 2021 – jun 2023</span>
+            <div class="what"><strong data-i18n="e2">Aprendizagem Industrial em Produção Gráfica</strong> <span class="org">· SENAI "José Ephim Mindlin"</span></div>
+          </li>
+          <li class="row">
+            <span class="when" data-i18n="now">em curso</span>
+            <div class="what"><strong data-i18n="e3">Formação Dev Full Stack com IA</strong> <span class="org">· Alura</span></div>
+          </li>
+          <li class="row">
+            <span class="when" data-i18n="now">em curso</span>
+            <div class="what"><strong data-i18n="e4">IA aplicada e agentes com Claude</strong> <span class="org">· Hashtag Treinamentos</span></div>
+          </li>
+          <li class="row">
+            <span class="when" data-i18n="now">em curso</span>
+            <div class="what"><strong data-i18n="e5">Inglês, programa NEW UBEST</strong> <span class="org">· UNINTER</span></div>
+          </li>
+        </ol>
+
+        <h3 class="sub" data-i18n="sec.tools">Ferramentas</h3>
+        <p data-i18n="tools">Python (pandas, openpyxl, requests, pytest) · SQL e SQLite · Git e GitHub · Excel avançado · Enfocus Switch · ERP E-calc · Claude Code</p>
+        <p class="muted" style="margin-top:12px" data-i18n="langs">Idiomas: português nativo; inglês e espanhol básicos.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="contato" aria-labelledby="contato-h">
+      <h2 class="sec-label" id="contato-h" data-i18n="sec.contact">Contato</h2>
+      <div class="sec-body">
+        <p data-i18n="contact.p">Procuro vaga júnior ou estágio em desenvolvimento Python, automação ou análise de sistemas. Presencial em São Paulo e região, híbrido ou remoto.</p>
+        <a class="mail" href="mailto:ramomsiqueira2000@hotmail.com">ramomsiqueira2000@hotmail.com</a>
+        <p class="links">
+          <a href="https://www.linkedin.com/in/ramom-clemente" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/ClementeRamom777" target="_blank" rel="noopener">GitHub</a>
+          <a href="CV_Ramom_Siqueira_TI.pdf" target="_blank" rel="noopener" data-i18n="link.cv">Currículo (PDF)</a>
+        </p>
+      </div>
+    </section>
+
   </div>
-</section>
-
-<section id="contato" aria-labelledby="contato-h">
-  <div class="wrap contact">
-    <p class="sec-num" aria-hidden="true">05</p>
-    <h2 id="contato-h" data-i18n="ct.h">Onde me encontrar</h2>
-    <p data-i18n="ct.p">Aberto a posições júnior em Desenvolvimento, Análise de Sistemas, Automação/RPA ou Processos, e a Programas de Estágio em Tecnologia — em qualquer indústria onde processo manual ainda custe tempo e gere erro.</p>
-    <div class="cta" style="justify-content:center">
-      <a class="btn primary" href="mailto:ramomsiqueira2000@hotmail.com"><svg class="ico-l"><use href="#i-mail"/></svg>ramomsiqueira2000@hotmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/ramom-clemente" target="_blank" rel="noopener"><svg class="ico"><use href="#i-linkedin"/></svg>LinkedIn</a>
-      <a class="btn" href="https://github.com/ClementeRamom777" target="_blank" rel="noopener"><svg class="ico"><use href="#i-github"/></svg>GitHub</a>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer>
   <div class="wrap foot">
-    <p>© <span id="yr"></span> Ramom Clemente</p>
-    <p data-i18n="foot.built">Construído com HTML, CSS e JavaScript · sem frameworks</p>
+    <span><span class="motto">Sapere aude.</span> © <span id="yr"></span> Ramom Clemente</span>
+    <span data-i18n="built">Feito com HTML, CSS e JavaScript, sem frameworks.</span>
   </div>
 </footer>
 
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 
-var menuBtn = document.getElementById('menuBtn');
-var navLinks = document.getElementById('navLinks');
-
-function setMenu(open){
-  navLinks.classList.toggle('open', open);
-  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-}
-menuBtn.addEventListener('click', function(){
-  setMenu(!navLinks.classList.contains('open'));
-});
-document.querySelectorAll('#navLinks a').forEach(function(a){
-  a.addEventListener('click', function(){ setMenu(false); });
-});
-
 var EN = {
-  'skip.link':'Skip to content',
-  'nav.about':'About','nav.exp':'Career','nav.stack':'Stack','nav.projects':'Projects','nav.contact':'Contact',
-  'hero.kicker':'Developer · Systems Analyst',
-  'hero.title':'Process automation<br><em>and Web development</em>',
-  'hero.lead':'I turn manual routine into automated, auditable process: production, costing and file validation. Nearly five years in the printing industry — from the shop floor to systems analysis — taught me where processes break. I write in Python, and I only publish code I can explain.',
-  'hero.motto':'dare to know','hero.cv':'Resume (PDF)','hero.contact':'Contact',
-  'focus.h':'Current focus',
-  'focus.p':'Building a solid development foundation, with AI integrated into the workflow.',
-  'focus.i1':'Web development — JavaScript, React and Java','focus.i2':'Applied AI for development','focus.i3':'Python for process automation',
-  'about.h':'About',
-  'about.p1':'I entered the printing industry as a <strong>production apprentice</strong> and climbed step by step: finishing, production, cost estimating and finally <strong>Systems Analyst</strong>. Nearly five years walking the entire chain before I started programming it.',
-  'about.p2':'That path changes the software I write. Work orders, setup time, waste, deadlines, cost per batch — I know where processes break because I operated every stage myself. Good automation is not born from written requirements: it is born from living the pain. And those pains repeat across every industry.',
-  'about.p3':'I study <strong>Digital Games Technology</strong>, an IT degree whose curriculum covers programming logic and algorithms, object-oriented programming, relational databases, agile methods and performance optimisation — fundamentals I apply directly to automation. I chose to study what drives me, and I treat that as an advantage: people who enjoy the work go deeper into it.',
-  'about.p4':'I write code with <strong>reliable data, auditable processes and protected credentials</strong> in mind: secrets outside the repository, logging for every decision, explicit input validation. And I only publish what I can explain line by line.',
-  'about.p5':'I use <strong>AI as an engineering tool</strong>, with a stated method: initial code is generated with AI support, then rewritten by hand and reviewed block by block until I can explain every part without looking anything up. Architecture decisions are mine. It is written that way in every project README — transparency is part of the delivery.',
-  'facts.loc':'Location','facts.focus':'Focus','facts.focusv':'Development · Automation · RPA · Prepress',
-  'facts.exp':'Experience','facts.expv':'4 years and 9 months in the printing industry',
-  'facts.edu':'Education','facts.eduv':'Digital Games Tech. · Software Development (in progress)',
-  'facts.tech':'CAI','facts.techv':'SENAI — Graphic Industry Apprenticeship',
-  'facts.lang':'Languages','facts.langv':'Portuguese (native) · English and Spanish (basic)',
-  'facts.status':'Status','facts.statusv':'Open to opportunities',
-  'exp.h':'Career path','exp.p':'From the shop floor to systems analysis, within the same industry.',
-  'exp.r1':'Junior Systems Analyst',
-  'exp.r1a':'Maintenance and extension of automated Enfocus Switch workflows with Python adjustments, E-calc ERP routines and operational reporting in Excel.',
-  'exp.r2':'Cost Estimating Assistant',
-  'exp.r2a':'Quotes and work orders in the ERP, translating commercial specifications into cost estimates.',
-  'exp.r3':'Finishing Assistant',
-  'exp.r3a':'Final production stage, with direct exposure to quality standards and delivery deadlines.',
-  'exp.r4':'Production Assistant',
-  'exp.r4a':'Production support and operational control in Excel, in the packaging segment.',
-  'exp.r5':'Production Assistant (Apprentice)',
-  'exp.r5a':'Two years of hands-on training in graphic production, alongside the SENAI Industrial Apprenticeship program.',
-  'exp.more':'Full role details on LinkedIn →','exp.learn':'Continuous learning',
-  'exp.d6':'in progress','exp.r6':'Digital Games Technology',
-  'exp.r6a':'Programming logic and algorithms, object-oriented programming, relational databases, web development, agile methods and performance optimisation.',
-  'exp.d10':'in progress','exp.r10':'English — NEW UBEST Program',
-  'exp.r10a':'Structured English program across three levels: Basic, Intermediate and Advanced.',
-  'exp.d9':'in progress','exp.r9':'Full Stack Dev with AI Training',
-  'exp.r9a':'Web fundamentals, HTML, CSS, JavaScript, React, Java, Spring Boot, APIs and databases, with AI applied to the development workflow.',
-  'exp.d8':'in progress','exp.r8':'Applied AI and agents with Claude',
-  'exp.r8a':'Using language models and AI agents applied to workflows and automation.',
-  'exp.d7':'completed','exp.r7':'Graphic Industry Apprenticeship (CAI)',
-  'exp.r7a':'Prepress, printing, finishing, quality control and production planning.',
-  'stack.h':'Stack','stack.p':'Tools I use to build software and turn manual processes into automated, auditable ones.',
-  'stack.c1':'Languages','stack.c2':'Database and spreadsheets','stack.c3':'Automation','stack.c4':'Industrial domain','stack.c5':'Engineering and security','stack.c7':'Applied AI',
-  'stack.pre':'Prepress','stack.pcp':'Production planning','stack.sched':'Scheduling','stack.files':'File processing',
-  'stack.secret':'Secret management','stack.logs':'Auditable logs','stack.valid':'Input validation','stack.doc':'Documentation',
-  'stack.prompt':'Prompt engineering','stack.agents':'AI agents','stack.aiflow':'AI in workflows',
-  'proj.h':'Projects',
-  'proj.p':'Each project has its technical decisions documented in the repository README.',
-  'proj.p1t':'Industrial Production Dashboard',
-  'proj.p1d':'Reads production spreadsheets with real-world mess — misplaced headers, dates in four formats, mismatched machine names, duplicates —, validates, stores in a database and generates a dashboard, an Excel report and an auditable CSV. Reference run: 736 rows read, 678 stored, 5.71% rejected with a logged reason — and 338 tests covering the critical functions of each layer.',
-  'proj.p4d':'Command-line tool that queries Brazilian league data through an API: upcoming matches, results and standings. Personal project focused on API consumption, resilient local caching and credential protection.',
-  'proj.building':'In progress: Production Quoting Engine — an API that calculates the cost and price of an order from its technical specification, with business rules in an external table.',
-  'tag.done':'completed',
-  'ct.h':'Where to find me',
-  'ct.p':'Open to junior roles in Development, Systems Analysis, Automation/RPA or Processes, and to Technology Internship Programmes — in any industry where manual work still costs time and creates errors.',
-  'foot.built':'Built with HTML, CSS and JavaScript · no frameworks'
+  'title':'Ramom Clemente · Python Developer',
+  'tema.aria.escuro':'Switch to dark mode','tema.aria.claro':'Switch to light mode',
+  'skip':'Skip to content',
+  'nav.proj':'Projects','nav.traj':'Experience','nav.contact':'Contact',
+  'hero.h':'Python Developer · Process Automation',
+  'hero.lead':'Almost five years in the printing industry, from production apprentice to systems analyst. Now I write the Python tools that were missing there: they take messy data, validate it and show what went wrong.',
+  'hero.status':'Barueri, Brazil · Available for junior or internship roles · Can start immediately',
+  'link.cv':'CV (PDF, in Portuguese)',
+  'sec.proj':'Projects',
+  'p1.t':'Industrial Production Dashboard',
+  'p1.d':'A pipeline that turns messy production spreadsheets into reliable metrics. The data is synthetic, but the mess is real: eleven kinds of errors taken from real production spreadsheets, such as the same machine spelled three different ways, dates in four formats and the same order entered twice. No row disappears without a record: every fix and every rejection goes into a report with its reason.',
+  'p1.alt':'Dashboard with the production metrics generated by the project',
+  'p1.s1':'rows read from 3 spreadsheets covering 6 months',
+  'p1.s2':'rejected rows, each with its reason logged',
+  'p1.s3':'automated tests',
+  'p1.n1':'Reprocessing the same folder ten times produces exactly the same database.',
+  'p1.n2':'The dashboard displays its own data ingestion error rate.',
+  'p1.n3':'Configuration lives outside the code: renaming a column does not require touching Python.',
+  'code':'View the code →',
+  'p2.d':'A Palmeiras data hub in the terminal: upcoming matches, results and the Brazilian league table, plus an HTML report. The free API allows 10 calls per minute, so the tool caches responses and always shows how old the data is. If the API goes down, it shows the last saved data with a staleness warning instead of crashing.',
+  'p2.alt':'Brazilian league table in the terminal, with Palmeiras highlighted',
+  'p2.n1':'The cache was tested without internet access: it receives the fetch function as a parameter.',
+  'p2.n2':'Switching team or competition means editing one line of configuration.',
+  'p2.n3':'The API key stays out of the repository, and every network error becomes a clear message and a log entry.',
+  'proj.note':'Each README explains the technical decisions behind the project and how to run it.',
+  'sec.about':'About',
+  'about.p1':'I started as a production apprentice in 2020 and worked in finishing and estimating before moving into systems. Because I did the work before automating it, I know how a work order moves through the plant and where it usually gets stuck.',
+  'about.p2':'I use AI to write code, but I start with the specification: I write down the problem, the rules and the acceptance criteria before the first line, and I check the results outside the program, with a spreadsheet and a calculator. Each README states what was done with AI and what is still missing.',
+  'sec.traj':'Experience',
+  'd1':'Dec 2024 – Jun 2026','d2':'Mar 2024 – Dec 2024','d3':'Jan 2024 – Mar 2024',
+  'd4':'Aug 2023 – Oct 2023','d5':'Jul 2021 – Jun 2023','d6':'Feb 2020 – Mar 2021',
+  'r1':'Junior Systems Analyst',
+  'r1.b1':'Python script, AI-generated and validated, that matched logistics product codes against the automation system: about 200 unlabeled items found in two weeks.',
+  'r1.b2':'Reprint control automation in Enfocus Switch, tested without stopping production and still in use after I left.',
+  'r2':'Estimating Assistant',
+  'r2.b1':'Translated customer requests into technical specifications and cost estimates, and opened work orders in the ERP.',
+  'r3':'Finishing Assistant','r4':'Production Assistant','r5':'Production Assistant (Apprentice)',
+  'sec.edu':'Education',
+  'e1.d':'Jul 2026 – Dec 2028','e2.d':'Jun 2021 – Jun 2023','now':'in progress',
+  'e1':'Technology Degree in Digital Games (CST)','e1.o':'· UNINTER, in progress',
+  'e2':'Industrial Apprenticeship in Print Production',
+  'e3':'Full Stack Developer with AI program','e4':'Applied AI and agents with Claude','e5':'English, NEW UBEST program',
+  'sec.tools':'Tools',
+  'tools':'Python (pandas, openpyxl, requests, pytest) · SQL and SQLite · Git and GitHub · Advanced Excel · Enfocus Switch · E-calc ERP · Claude Code',
+  'langs':'Languages: native Portuguese; basic English and Spanish.',
+  'sec.contact':'Contact',
+  'contact.p':'I am looking for junior or internship roles in Python development, automation or systems analysis. On-site in the São Paulo area, hybrid or remote.',
+  'built':'Built with HTML, CSS and JavaScript, no frameworks.'
 };
 
-var ES = {
-  'skip.link':'Saltar al contenido',
-  'nav.about':'Sobre mí','nav.exp':'Trayectoria','nav.stack':'Stack','nav.projects':'Proyectos','nav.contact':'Contacto',
-  'hero.kicker':'Desarrollador · Analista de Sistemas',
-  'hero.title':'Automatización de procesos<br><em>y Desarrollo web</em>',
-  'hero.lead':'Convierto rutina manual en proceso automatizado y auditable: producción, costos y validación de archivos. Casi cinco años en la industria gráfica — de la planta al análisis de sistemas — me enseñaron dónde se traba el proceso. Escribo en Python, y solo publico código que puedo explicar.',
-  'hero.motto':'atrévete a saber','hero.cv':'Currículum (PDF)','hero.contact':'Contacto',
-  'focus.h':'Enfoque actual',
-  'focus.p':'Construyendo una base sólida de desarrollo, con IA integrada al flujo de trabajo.',
-  'focus.i1':'Desarrollo web — JavaScript, React y Java','focus.i2':'IA aplicada al desarrollo','focus.i3':'Python para automatización de procesos',
-  'about.h':'Sobre mí',
-  'about.p1':'Entré en la industria gráfica como <strong>aprendiz en producción</strong> y subí escalón por escalón: acabado, producción, presupuestos y finalmente <strong>Analista de Sistemas</strong>. Casi cinco años recorriendo toda la cadena antes de empezar a programarla.',
-  'about.p2':'Esa trayectoria cambia el tipo de software que escribo. Orden de trabajo, tiempo de preparación, merma, plazos, costo por lote — sé dónde se traba el proceso porque operé cada etapa. La buena automatización no nace de un requisito escrito: nace de quien vivió el dolor. Y esos dolores se repiten en cualquier industria.',
-  'about.p3':'Estudio <strong>Tecnología en Juegos Digitales</strong>, una carrera del área de TI cuyo plan cubre lógica de programación y algoritmos, programación orientada a objetos, bases de datos relacionales, métodos ágiles y optimización de rendimiento — fundamentos que aplico directamente en automatización. Elegí estudiar lo que me mueve, y lo trato como ventaja: quien disfruta lo que hace, profundiza más.',
-  'about.p4':'Escribo código pensando en <strong>datos confiables, procesos auditables y credenciales protegidas</strong>: secretos fuera del repositorio, registro de cada decisión, validación explícita de entrada. Y solo publico lo que puedo explicar línea por línea.',
-  'about.p5':'Uso <strong>IA como herramienta de ingeniería</strong>, con un método declarado: el código inicial se genera con apoyo de IA, luego lo reescribo a mano y lo reviso bloque por bloque hasta poder explicar cada parte sin consultar nada. Las decisiones de arquitectura son mías. Así está escrito en el README de cada proyecto — la transparencia es parte de la entrega.',
-  'facts.loc':'Ubicación','facts.focus':'Enfoque','facts.focusv':'Desarrollo · Automatización · RPA · Preimpresión',
-  'facts.exp':'Experiencia','facts.expv':'4 años y 9 meses en industria gráfica',
-  'facts.edu':'Formación','facts.eduv':'Tec. en Juegos Digitales · Desarrollo de Software (en curso)',
-  'facts.tech':'CAI','facts.techv':'SENAI — Aprendizaje Industrial Gráfico',
-  'facts.lang':'Idiomas','facts.langv':'Portugués (nativo) · Inglés y Español (básico)',
-  'facts.status':'Estado','facts.statusv':'Abierto a oportunidades',
-  'exp.h':'Trayectoria','exp.p':'De la planta al análisis de sistemas, dentro de la misma industria.',
-  'exp.r1':'Analista de Sistemas Jr.',
-  'exp.r1a':'Mantenimiento y extensión de flujos automatizados en Enfocus Switch con ajustes en Python, rutinas en el ERP E-calc e informes operativos en Excel.',
-  'exp.r2':'Asistente de Presupuestos',
-  'exp.r2a':'Presupuestos y órdenes de trabajo en el ERP, traduciendo especificaciones comerciales en estimaciones de costo.',
-  'exp.r3':'Auxiliar de Acabado',
-  'exp.r3a':'Etapa final de la producción, con contacto directo con estándares de calidad y plazos.',
-  'exp.r4':'Asistente de Producción',
-  'exp.r4a':'Apoyo a la producción y control operativo en Excel, en el segmento de envases.',
-  'exp.r5':'Asistente de Producción (Aprendiz)',
-  'exp.r5a':'Dos años de formación práctica en producción gráfica, en paralelo al Aprendizaje Industrial en SENAI.',
-  'exp.more':'Detalles de cada puesto en LinkedIn →','exp.learn':'Aprendizaje continuo',
-  'exp.d6':'en curso','exp.r6':'Tecnología en Juegos Digitales',
-  'exp.r6a':'Lógica de programación y algoritmos, programación orientada a objetos, bases de datos relacionales, desarrollo web, métodos ágiles y optimización de rendimiento.',
-  'exp.d10':'en curso','exp.r10':'Inglés — Programa NEW UBEST',
-  'exp.r10a':'Formación en inglés estructurada en tres niveles: Basic, Intermediate y Advanced.',
-  'exp.d9':'en curso','exp.r9':'Formación Dev Full Stack con IA',
-  'exp.r9a':'Fundamentos de la web, HTML, CSS, JavaScript, React, Java, Spring Boot, APIs y bases de datos, con IA aplicada al flujo de desarrollo.',
-  'exp.d8':'en curso','exp.r8':'IA aplicada y agentes con Claude',
-  'exp.r8a':'Uso de modelos de lenguaje y agentes de IA aplicados a flujos de trabajo y automatización.',
-  'exp.d7':'concluido','exp.r7':'Aprendizaje Industrial Gráfico (CAI)',
-  'exp.r7a':'Preimpresión, impresión, acabado, control de calidad y planificación de producción.',
-  'stack.h':'Stack','stack.p':'Herramientas que uso para construir software y convertir procesos manuales en procesos automatizados y auditables.',
-  'stack.c1':'Lenguajes','stack.c2':'Base de datos y planillas','stack.c3':'Automatización','stack.c4':'Dominio industrial','stack.c5':'Ingeniería y seguridad','stack.c7':'IA aplicada',
-  'stack.pre':'Preimpresión','stack.pcp':'Planificación de producción','stack.sched':'Programación de tareas','stack.files':'Tratamiento de archivos',
-  'stack.secret':'Gestión de secretos','stack.logs':'Registros auditables','stack.valid':'Validación de entrada','stack.doc':'Documentación',
-  'stack.prompt':'Ingeniería de prompts','stack.agents':'Agentes de IA','stack.aiflow':'IA en flujos de trabajo',
-  'proj.h':'Proyectos',
-  'proj.p':'Cada proyecto tiene sus decisiones técnicas documentadas en el README del repositorio.',
-  'proj.p1t':'Panel de Producción Industrial',
-  'proj.p1d':'Lee planillas de producción con la suciedad que aparece de verdad — encabezado fuera de lugar, fechas en cuatro formatos, nombres de máquina divergentes, duplicados —, valida, guarda en base de datos y genera panel, informe Excel y CSV auditable. Ejecución de referencia: 736 filas leídas, 678 guardadas, 5,71% rechazadas con motivo registrado — y 338 pruebas que cubren las funciones críticas de cada capa.',
-  'proj.p4d':'Herramienta de línea de comandos que consulta datos de la liga brasileña vía API: próximos partidos, resultados y tabla de posiciones. Proyecto personal enfocado en consumo de API, caché local resiliente y protección de credenciales.',
-  'proj.building':'En construcción: Motor de Presupuesto de Producción — API que calcula costo y precio de una orden a partir de la especificación técnica, con reglas de negocio en tabla externa.',
-  'tag.done':'concluido',
-  'ct.h':'Dónde encontrarme',
-  'ct.p':'Abierto a posiciones júnior en Desarrollo, Análisis de Sistemas, Automatización/RPA o Procesos, y a Programas de Prácticas en Tecnología — en cualquier industria donde el proceso manual aún cueste tiempo y genere errores.',
-  'foot.built':'Construido con HTML, CSS y JavaScript · sin frameworks'
+// o portugues e lido do proprio HTML, para o texto nao existir em dois lugares
+var PT = {
+  'title': document.title,
+  'tema.aria.escuro':'Ativar modo escuro','tema.aria.claro':'Ativar modo claro'
 };
-
-var PT = {};
 document.querySelectorAll('[data-i18n]').forEach(function(el){
-  PT[el.getAttribute('data-i18n')] = el.innerHTML;
+  var k = el.getAttribute('data-i18n');
+  if (!(k in PT)) PT[k] = el.innerHTML;
+});
+document.querySelectorAll('[data-i18n-alt]').forEach(function(el){
+  PT[el.getAttribute('data-i18n-alt')] = el.getAttribute('alt');
 });
 
-var DICTS = { pt: PT, en: EN, es: ES };
-var HTMLLANG = { pt: 'pt-BR', en: 'en', es: 'es' };
+var DICTS = { pt: PT, en: EN };
+var HTMLLANG = { pt: 'pt-BR', en: 'en' };
+var idioma = 'pt';
+
+function setLang(code){
+  idioma = DICTS[code] ? code : 'pt';
+  var dict = DICTS[idioma];
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k = el.getAttribute('data-i18n');
+    el.innerHTML = (k in dict) ? dict[k] : PT[k];
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach(function(el){
+    var k = el.getAttribute('data-i18n-alt');
+    el.setAttribute('alt', (k in dict) ? dict[k] : PT[k]);
+  });
+  document.title = dict.title;
+  document.documentElement.lang = HTMLLANG[idioma];
+  document.querySelectorAll('.lang').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-lang') === idioma ? 'true' : 'false');
+  });
+  rotuloTema();
+  try { localStorage.setItem('lang', idioma); } catch (e) {}
+}
+
+// o botao mostra o modo para o qual ele vai trocar
+var botaoTema = document.getElementById('tema');
+function temaAtual(){ return document.documentElement.getAttribute('data-tema') === 'escuro' ? 'escuro' : 'claro'; }
+function rotuloTema(){
+  var alvo = temaAtual() === 'escuro' ? 'claro' : 'escuro';
+  var texto = DICTS[idioma]['tema.aria.' + alvo];
+  botaoTema.setAttribute('aria-label', texto);
+  botaoTema.title = texto;
+}
+botaoTema.addEventListener('click', function(){
+  var novo = temaAtual() === 'escuro' ? 'claro' : 'escuro';
+  document.documentElement.setAttribute('data-tema', novo);
+  try { localStorage.setItem('tema', novo); } catch (e) {}
+  rotuloTema();
+});
+rotuloTema();
 
 document.querySelectorAll('.lang').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    var code = btn.getAttribute('data-lang');
-    var dict = DICTS[code];
-    document.querySelectorAll('[data-i18n]').forEach(function(el){
-      var k = el.getAttribute('data-i18n');
-      if (dict[k]) el.innerHTML = dict[k];
-    });
-    document.documentElement.lang = HTMLLANG[code];
-    document.querySelectorAll('.lang').forEach(function(b){
-      var on = b === btn;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  });
+  btn.addEventListener('click', function(){ setLang(btn.getAttribute('data-lang')); });
 });
 
-(function(){
-  var cv = document.getElementById('grid');
-  if (!cv) return;
-  var ctx = cv.getContext('2d');
-  var nodes = [];
-
-  function size(){
-    var r = cv.parentElement.getBoundingClientRect();
-    cv.width = r.width; cv.height = r.height;
-    build();
-  }
-  function build(){
-    nodes = [];
-    var step = 46;
-    for (var y = 0; y < cv.height + step; y += step){
-      for (var x = 0; x < cv.width + step; x += step){
-        nodes.push({ x:x, y:y, r: Math.random() < 0.045 ? 2.2 : 1, glow: Math.random() < 0.045 });
-      }
-    }
-  }
-  function draw(){
-    ctx.clearRect(0,0,cv.width,cv.height);
-    for (var i = 0; i < nodes.length; i++){
-      var n = nodes[i];
-      var fade = 1 - (n.x / cv.width) * 0.55;
-      ctx.fillStyle = n.glow
-        ? 'rgba(41,224,127,' + (0.55 * fade).toFixed(3) + ')'
-        : 'rgba(63,174,127,' + (0.16 * fade).toFixed(3) + ')';
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.strokeStyle = 'rgba(31,143,78,0.16)';
-    ctx.lineWidth = 1;
-    for (var j = 0; j < 5; j++){
-      var yb = cv.height * (0.18 + j * 0.16);
-      ctx.beginPath();
-      for (var x2 = -20; x2 <= cv.width + 20; x2 += 22){
-        var yy = yb + Math.sin(x2 * 0.006 + j) * 16 + Math.sin(x2 * 0.014 + j * 2) * 7;
-        if (x2 === -20) ctx.moveTo(x2, yy); else ctx.lineTo(x2, yy);
-      }
-      ctx.stroke();
-    }
-  }
-  window.addEventListener('resize', function(){ size(); draw(); });
-  size(); draw();
-})();
+try {
+  var salvo = localStorage.getItem('lang');
+  if (salvo === 'en') setLang('en');
+} catch (e) {}
 </script>
 </body>
 </html>
