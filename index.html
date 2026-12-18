@@ -381,7 +381,7 @@
     <div class="sec-head">
       <p class="sec-num" aria-hidden="true">04</p>
       <h2 id="projetos-h" data-i18n="proj.h">Projetos</h2>
-      <p data-i18n="proj.p">Quatro projetos. O Painel de Produção Industrial e o Verdão Ops são os de peso — pipeline que trata planilha suja com validação, banco e relatório auditável, e ferramenta de linha de comando que consome API com cache resiliente e credencial protegida —, ambos com decisões técnicas documentadas e código escrito para ser explicado. Os outros dois são exercícios de lógica e JavaScript feitos durante o estudo, e estão aqui como registro do percurso, não como demonstração de engenharia.</p>
+      <p data-i18n="proj.p">Cada projeto tem as decisões técnicas documentadas no README do repositório.</p>
     </div>
     <div class="proj-grid">
 
@@ -404,26 +404,6 @@
         <p data-i18n="proj.p4d">Ferramenta de linha de comando que consulta dados do Brasileirão via API: próximos jogos, resultados e classificação. Projeto pessoal com foco em consumo de API, cache local resiliente e proteção de credenciais.</p>
         <ul class="chips"><li class="chip">Python</li><li class="chip">requests</li><li class="chip">API REST</li><li class="chip">Cache</li></ul>
         <div class="card-links"><a href="https://github.com/ClementeRamom777/verdao-ops" target="_blank" rel="noopener">GitHub →</a></div>
-      </article>
-
-      <article class="card">
-        <div class="card-top">
-          <h3>Número Secreto</h3>
-          <span class="tag done" data-i18n="tag.done">concluído</span>
-        </div>
-        <p data-i18n="proj.p5d">Jogo web de adivinhação com reconhecimento de voz, feito durante a formação em lógica de programação. Primeiro contato prático com manipulação de DOM e eventos.</p>
-        <ul class="chips"><li class="chip">JavaScript</li><li class="chip">HTML</li><li class="chip">CSS</li></ul>
-        <div class="card-links"><a href="https://github.com/ClementeRamom777/numero-secreto" target="_blank" rel="noopener">GitHub →</a></div>
-      </article>
-
-      <article class="card">
-        <div class="card-top">
-          <h3>Sorteador de Números</h3>
-          <span class="tag done" data-i18n="tag.done">concluído</span>
-        </div>
-        <p data-i18n="proj.p6d">Aplicação web que sorteia números sem repetição dentro de um intervalo definido pelo usuário, com validação de entrada.</p>
-        <ul class="chips"><li class="chip">JavaScript</li><li class="chip">HTML</li><li class="chip">CSS</li></ul>
-        <div class="card-links"><a href="https://github.com/ClementeRamom777/sorteador-numeros" target="_blank" rel="noopener">GitHub →</a></div>
       </article>
 
     </div>
@@ -520,12 +500,10 @@ var EN = {
   'stack.secret':'Secret management','stack.logs':'Auditable logs','stack.valid':'Input validation','stack.doc':'Documentation',
   'stack.prompt':'Prompt engineering','stack.agents':'AI agents','stack.aiflow':'AI in workflows',
   'proj.h':'Projects',
-  'proj.p':'Four projects. The Industrial Production Dashboard and Verdão Ops are the substantial ones — a pipeline that handles messy spreadsheets with validation, a database and an auditable report, and a command-line tool that consumes an API with resilient caching and protected credentials —, both with documented technical decisions and code written to be explained. The other two are logic and JavaScript exercises built while studying, and they are here as a record of the path, not as a demonstration of engineering.',
+  'proj.p':'Each project has its technical decisions documented in the repository README.',
   'proj.p1t':'Industrial Production Dashboard',
   'proj.p1d':'Reads production spreadsheets with real-world mess — misplaced headers, dates in four formats, mismatched machine names, duplicates —, validates, stores in a database and generates a dashboard, an Excel report and an auditable CSV. Reference run: 736 rows read, 678 stored, 5.71% rejected with a logged reason — and 338 tests covering the critical functions of each layer.',
   'proj.p4d':'Command-line tool that queries Brazilian league data through an API: upcoming matches, results and standings. Personal project focused on API consumption, resilient local caching and credential protection.',
-  'proj.p5d':'Web guessing game with speech recognition, built during programming-logic training. First hands-on contact with DOM manipulation and events.',
-  'proj.p6d':'Web app that draws random numbers without repetition within a user-defined range, with input validation.',
   'proj.building':'In progress: Production Quoting Engine — an API that calculates the cost and price of an order from its technical specification, with business rules in an external table.',
   'tag.done':'completed',
   'ct.h':'Where to find me',
@@ -583,12 +561,10 @@ var ES = {
   'stack.secret':'Gestión de secretos','stack.logs':'Registros auditables','stack.valid':'Validación de entrada','stack.doc':'Documentación',
   'stack.prompt':'Ingeniería de prompts','stack.agents':'Agentes de IA','stack.aiflow':'IA en flujos de trabajo',
   'proj.h':'Proyectos',
-  'proj.p':'Cuatro proyectos. El Panel de Producción Industrial y Verdão Ops son los de peso — pipeline que trata planillas sucias con validación, base de datos e informe auditable, y herramienta de línea de comandos que consume una API con caché resiliente y credenciales protegidas —, ambos con decisiones técnicas documentadas y código escrito para ser explicado. Los otros dos son ejercicios de lógica y JavaScript hechos durante el estudio, y están aquí como registro del recorrido, no como demostración de ingeniería.',
+  'proj.p':'Cada proyecto tiene sus decisiones técnicas documentadas en el README del repositorio.',
   'proj.p1t':'Panel de Producción Industrial',
   'proj.p1d':'Lee planillas de producción con la suciedad que aparece de verdad — encabezado fuera de lugar, fechas en cuatro formatos, nombres de máquina divergentes, duplicados —, valida, guarda en base de datos y genera panel, informe Excel y CSV auditable. Ejecución de referencia: 736 filas leídas, 678 guardadas, 5,71% rechazadas con motivo registrado — y 338 pruebas que cubren las funciones críticas de cada capa.',
   'proj.p4d':'Herramienta de línea de comandos que consulta datos de la liga brasileña vía API: próximos partidos, resultados y tabla de posiciones. Proyecto personal enfocado en consumo de API, caché local resiliente y protección de credenciales.',
-  'proj.p5d':'Juego web de adivinanza con reconocimiento de voz, hecho durante la formación en lógica de programación. Primer contacto práctico con manipulación del DOM y eventos.',
-  'proj.p6d':'Aplicación web que sortea números sin repetición dentro de un rango definido por el usuario, con validación de entrada.',
   'proj.building':'En construcción: Motor de Presupuesto de Producción — API que calcula costo y precio de una orden a partir de la especificación técnica, con reglas de negocio en tabla externa.',
   'tag.done':'concluido',
   'ct.h':'Dónde encontrarme',
