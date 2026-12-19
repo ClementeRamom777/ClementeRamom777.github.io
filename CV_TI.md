@@ -46,7 +46,7 @@ Quase cinco anos na indústria gráfica, do chão de produção à área de sist
 ## PROJETO
 
 **Portfólio pessoal** — site multilíngue · clementeramom777.github.io · *2026*
-- HTML, CSS e JavaScript puros, publicado no GitHub Pages, em três idiomas com alternância em tempo real e layout responsivo
+- HTML, CSS e JavaScript puros, publicado no GitHub Pages, em português e inglês, com tema claro e escuro e layout responsivo
 
 ---
 
