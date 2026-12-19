@@ -55,7 +55,7 @@ Quase cinco anos na indústria gráfica, do chão de produção à área de sist
 **Tecnologia em Jogos Digitais (CST) — em andamento** · UNINTER · *jul/2026 – dez/2028*
 - Lógica e algoritmos, orientação a objetos, banco de dados relacional, desenvolvimento web e métodos ágeis
 
-**Aprendizagem Industrial — Produção Gráfica / Pré-impressão e Imagem Digital** · SENAI "José Ephim Mindlin" · *jun/2021 – jun/2023*
+**Aprendizagem Industrial — Produção Gráfica / Pré-impressão e Imagem Digital** · SENAI · *jun/2021 – jun/2023*
 
 ---
 
@@ -77,8 +77,9 @@ Quase cinco anos na indústria gráfica, do chão de produção à área de sist
 
 ---
 
-## CERTIFICAÇÕES (33 concluídas)
+## CERTIFICAÇÕES (mais de 30 concluídas)
 
 - **Hashtag Treinamentos:** Excel Avançado — Análise de Dados (57h) · Excel Intermediário (23h)
 - **Alura:** Lógica de Programação · SQL · HTML e CSS · Git e GitHub · Linux · C# e .NET
-- **Em andamento:** Formação Dev Full Stack com IA (Alura) · Python
+- **Cisco:** Python Essentials 1 · Introduction to Cybersecurity
+- **Em andamento:** Formação Dev Full Stack com IA (Alura)
