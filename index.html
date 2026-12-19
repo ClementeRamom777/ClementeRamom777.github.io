@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ramom Clemente · Desenvolvedor Python</title>
-<meta name="description" content="Ramom Clemente, desenvolvedor Python com quase cinco anos de indústria gráfica. Ferramentas que recebem dado bagunçado, validam e mostram o que deu errado.">
+<meta name="description" content="Ramom Clemente, desenvolvedor Python e analista de sistemas, com quase cinco anos de indústria gráfica.">
 <script>
   // fica aqui, e nao no script.js, porque precisa rodar antes da pagina aparecer
   // (senao o modo escuro pisca branco). Usa a escolha salva, senao a do sistema.
@@ -20,7 +20,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,10 +28,10 @@
 
 <header>
   <div class="wrap top">
-    <a class="brand" href="#">Ramom Clemente</a>
+    <a class="brand" href="#" aria-label="Ramom Clemente, voltar ao início"><span class="mono" aria-hidden="true">R</span></a>
     <ul class="nav">
       <li><a href="#projetos" data-i18n="nav.proj">Projetos</a></li>
-      <li><a href="#trajetoria" data-i18n="nav.traj">Trajetória</a></li>
+      <li><a href="#experiencia" data-i18n="nav.traj">Experiência</a></li>
       <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
     </ul>
     <div class="ctrl">
@@ -53,13 +53,7 @@
   <section class="hero">
     <div class="wrap">
       <h1 data-i18n="hero.h">Desenvolvedor Python · Automação de processos</h1>
-      <p class="lead" data-i18n="hero.lead">Quase cinco anos na indústria gráfica, de aprendiz de produção a analista de sistemas. Hoje construo projetos em Python que recebem dado bagunçado, validam e mostram o que deu errado.</p>
-      <p class="links">
-        <a href="CV_Ramom_Siqueira_TI.pdf" target="_blank" rel="noopener" data-i18n="link.cv">Currículo (PDF)</a>
-        <a href="https://github.com/ClementeRamom777" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/ramom-clemente" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:ramomsiqueira2000@hotmail.com">E-mail</a>
-      </p>
+      <p class="lead" data-i18n="hero.lead">Quase cinco anos na indústria gráfica, de aprendiz de produção a analista de sistemas.</p>
       <p class="status" data-i18n="hero.status">Barueri, SP · Disponível para vaga júnior ou estágio · Início imediato</p>
     </div>
   </section>
@@ -88,73 +82,41 @@
           <a class="proj-link" href="https://github.com/ClementeRamom777/painel-producao" target="_blank" rel="noopener" data-i18n="code">Ver o código →</a>
         </article>
 
-        <article class="proj">
-          <h3>Verdão Ops</h3>
-          <p data-i18n="p2.d">Central de dados do Palmeiras no terminal: próximos jogos, resultados e classificação do Brasileirão, com relatório em HTML. A API gratuita permite 10 chamadas por minuto, então a ferramenta guarda as respostas em cache e sempre avisa a idade do dado. Se a API cair, mostra o último dado salvo com aviso de desatualização, sem travar.</p>
-          <img class="proj-img" src="img_verdao_ops.png" alt="Classificação do Brasileirão no terminal, com o Palmeiras destacado" data-i18n-alt="p2.alt" loading="lazy" onerror="this.remove()">
-          <ul class="notas">
-            <li data-i18n="p2.n1">O cache não depende da API: recebe a função de busca como parâmetro.</li>
-            <li data-i18n="p2.n2">Trocar de time ou de campeonato é editar uma linha de configuração.</li>
-            <li data-i18n="p2.n3">A chave da API fica fora do repositório, e todo erro de rede vira mensagem clara e registro em log.</li>
-          </ul>
-          <p class="stack">Python · requests · rich · API football-data.org</p>
-          <a class="proj-link" href="https://github.com/ClementeRamom777/verdao-ops" target="_blank" rel="noopener" data-i18n="code">Ver o código →</a>
-        </article>
-
-        <p class="proj-note" data-i18n="proj.note">Projetos de estudo, feitos para este portfólio com dados simulados ou públicos. Nenhum foi usado nas empresas onde trabalhei. Os READMEs explicam as decisões técnicas e como rodar cada um.</p>
+        <p class="proj-note" data-i18n="proj.note">Projetos de estudo, feitos para este portfólio com dados simulados ou públicos. Nenhum foi usado nas empresas onde trabalhei.</p>
       </div>
     </section>
 
     <section class="sec" id="sobre" aria-labelledby="sobre-h">
       <h2 class="sec-label" id="sobre-h" data-i18n="sec.about">Sobre</h2>
       <div class="sec-body">
-        <p data-i18n="about.p1">Comecei como aprendiz de produção em 2020 e passei pelo acabamento e pelo orçamento antes de chegar à área de sistemas. Por ter feito o trabalho antes de automatizá-lo, sei como uma ordem de serviço anda pela fábrica e em que ponto ela costuma travar.</p>
-        <p data-i18n="about.p2">Desenvolvo com IA (Claude Code): defino o problema e as regras de negócio, conduzo a construção bloco a bloco e confiro o resultado com testes automatizados e verificação manual.</p>
+        <p data-i18n="about.p2">Desenvolvo com IA (Claude Code e Codex): defino o problema e as regras de negócio, conduzo a construção bloco a bloco e confiro o resultado com testes automatizados e verificação manual.</p>
       </div>
     </section>
 
-    <section class="sec" id="trajetoria" aria-labelledby="traj-h">
-      <h2 class="sec-label" id="traj-h" data-i18n="sec.traj">Trajetória</h2>
+    <section class="sec" id="experiencia" aria-labelledby="exp-h">
+      <h2 class="sec-label" id="exp-h" data-i18n="sec.traj">Última experiência</h2>
       <div class="sec-body">
+        <p class="empresa">Gráfica Forma Certa</p>
         <ol class="rows">
           <li class="row">
             <span class="when" data-i18n="d1">dez 2024 – jun 2026</span>
-            <div class="what">
-              <strong data-i18n="r1">Analista de Sistemas Jr.</strong> <span class="org">· Gráfica Forma Certa</span>
-              <ul>
-                <li data-i18n="r1.b1">Script em Python, gerado com IA e validado, que cruzou os códigos de produto da logística com os da automação: cerca de 200 itens sem etiqueta encontrados em duas semanas.</li>
-                <li data-i18n="r1.b2">Automação do controle de reimpressões no Enfocus Switch, testada sem parar a produção e mantida em uso depois da minha saída.</li>
-              </ul>
-            </div>
+            <div class="what"><strong data-i18n="r1">Analista de Sistemas Jr.</strong></div>
           </li>
           <li class="row">
             <span class="when" data-i18n="d2">mar 2024 – dez 2024</span>
-            <div class="what">
-              <strong data-i18n="r2">Assistente Orçamentista</strong> <span class="org">· Gráfica Forma Certa</span>
-              <ul>
-                <li data-i18n="r2.b1">Traduzia o pedido do cliente em especificação técnica e estimativa de custo, e abria as ordens de serviço no ERP.</li>
-              </ul>
-            </div>
+            <div class="what"><strong data-i18n="r2">Assistente Orçamentista</strong></div>
           </li>
           <li class="row">
             <span class="when" data-i18n="d3">jan 2024 – mar 2024</span>
-            <div class="what"><strong data-i18n="r3">Auxiliar de Acabamento</strong> <span class="org">· Gráfica Forma Certa</span></div>
-          </li>
-          <li class="row">
-            <span class="when" data-i18n="d4">ago 2023 – out 2023</span>
-            <div class="what"><strong data-i18n="r4">Assistente de Produção</strong> <span class="org">· Antilhas Embalagens</span></div>
-          </li>
-          <li class="row">
-            <span class="when" data-i18n="d5">jul 2021 – jun 2023</span>
-            <div class="what"><strong data-i18n="r5">Assistente de Produção (Aprendiz)</strong> <span class="org">· Brasilgráfica S.A.</span></div>
-          </li>
-          <li class="row">
-            <span class="when" data-i18n="d6">fev 2020 – mar 2021</span>
-            <div class="what"><strong data-i18n="r5">Assistente de Produção (Aprendiz)</strong> <span class="org">· Espro</span></div>
+            <div class="what"><strong data-i18n="r3">Auxiliar de Acabamento</strong></div>
           </li>
         </ol>
+      </div>
+    </section>
 
-        <h3 class="sub" data-i18n="sec.edu">Formação</h3>
+    <section class="sec" id="formacao" aria-labelledby="form-h">
+      <h2 class="sec-label" id="form-h" data-i18n="sec.form">Formação e ferramentas</h2>
+      <div class="sec-body">
         <ol class="rows">
           <li class="row">
             <span class="when" data-i18n="e1.d">jul 2026 – dez 2028</span>
@@ -179,7 +141,7 @@
         </ol>
 
         <h3 class="sub" data-i18n="sec.tools">Ferramentas</h3>
-        <p data-i18n="tools">Python (pandas, openpyxl, requests, pytest) · SQL e SQLite · Git e GitHub · Excel avançado · Enfocus Switch · ERP E-calc · Claude Code</p>
+        <p data-i18n="tools">Python (pandas, openpyxl, requests, pytest) · SQL e SQLite · Git e GitHub · Excel avançado · Enfocus Switch · ERP E-calc · Claude Code · Codex (ChatGPT)</p>
         <p class="muted" style="margin-top:12px" data-i18n="langs">Idiomas: português nativo; inglês e espanhol básicos.</p>
       </div>
     </section>
@@ -187,12 +149,11 @@
     <section class="sec" id="contato" aria-labelledby="contato-h">
       <h2 class="sec-label" id="contato-h" data-i18n="sec.contact">Contato</h2>
       <div class="sec-body">
-        <p data-i18n="contact.p">Procuro vaga júnior ou estágio em desenvolvimento Python, automação ou análise de sistemas. Presencial em São Paulo e região, híbrido ou remoto.</p>
         <a class="mail" href="mailto:ramomsiqueira2000@hotmail.com">ramomsiqueira2000@hotmail.com</a>
         <p class="links">
-          <a href="https://www.linkedin.com/in/ramom-clemente" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/ClementeRamom777" target="_blank" rel="noopener">GitHub</a>
-          <a href="CV_Ramom_Siqueira_TI.pdf" target="_blank" rel="noopener" data-i18n="link.cv">Currículo (PDF)</a>
+          <a href="https://www.linkedin.com/in/ramom-clemente" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>LinkedIn</span></a>
+          <a href="https://github.com/ClementeRamom777" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><span>GitHub</span></a>
+          <a href="CV_Ramom_Siqueira_TI.pdf" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span data-i18n="link.cv">Currículo (PDF)</span></a>
         </p>
       </div>
     </section>
