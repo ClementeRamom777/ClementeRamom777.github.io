@@ -47,7 +47,7 @@ var EN = {
   'e2':'Industrial Apprenticeship in Print Production',
   'e3':'Full Stack Developer with AI program','e4':'Applied AI and agents with Claude','e5':'English, NEW UBEST program',
   'sec.tools':'Tools',
-  'tools':'Python (pandas, openpyxl, requests, pytest) · SQL and SQLite · Git and GitHub · Advanced Excel · Enfocus Switch · E-calc ERP · Claude Code · Codex (ChatGPT)',
+  'tools':'Python (pandas, openpyxl, pytest) · FastAPI · Pydantic · n8n · Gemini API · SQL and SQLite · Git and GitHub · Advanced Excel · Enfocus Switch · E-calc ERP · Claude Code · Codex (ChatGPT)',
   'langs':'Languages: native Portuguese; basic English and Spanish.',
   'sec.contact':'Contact',
   'built':'Built with HTML, CSS and JavaScript, no frameworks.'

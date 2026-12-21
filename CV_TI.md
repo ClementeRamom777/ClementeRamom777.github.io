@@ -1,6 +1,6 @@
 # RAMOM SIQUEIRA CLEMENTE DA SILVA
 
-**Desenvolvedor Jr. | Analista de Sistemas | Automação e IA aplicada a processos**
+**Analista de Sistemas | Desenvolvedor Python | Automação de processos com IA**
 
 Barueri, SP · ramomsiqueira2000@hotmail.com · (11) 99120-9431
 linkedin.com/in/ramom-clemente · github.com/ClementeRamom777 · clementeramom777.github.io
@@ -11,13 +11,13 @@ Graduação tecnológica em andamento (previsão: dez/2028) · Início imediato 
 
 ## OBJETIVO
 
-Posições júnior em Desenvolvimento, Análise de Sistemas, Automação/RPA ou Processos.
+Posições júnior em Análise de Sistemas, Desenvolvimento Python, Automação ou Processos.
 
 ---
 
 ## APRESENTAÇÃO
 
-Quase cinco anos na indústria gráfica, do chão de produção à área de sistemas. Conhecer a operação por dentro é o que orienta o que eu automatizo. Como Analista de Sistemas Jr., eu identificava problemas da produção e da logística, especificava a solução, gerava o código com apoio de IA, testava e validava em produção. Uso IA todos os dias com uma regra: ela acelera, mas só considero pronto o que verifiquei e consigo explicar.
+Quase cinco anos na indústria gráfica, do chão de produção à área de sistemas. Conhecer a operação por dentro é o que orienta o que eu automatizo. Como Analista de Sistemas Jr., eu identificava problemas da produção e da logística, especificava a solução, gerava o código com apoio de IA, testava e validava em produção. Uso IA todos os dias com uma regra: ela acelera, mas só considero pronto o que verifiquei com testes e conferência manual.
 
 ---
 
@@ -43,10 +43,13 @@ Quase cinco anos na indústria gráfica, do chão de produção à área de sist
 
 ---
 
-## PROJETO
+## PROJETOS DE ESTUDO
 
-**Portfólio pessoal** — site multilíngue · clementeramom777.github.io · *2026*
-- HTML, CSS e JavaScript puros, publicado no GitHub Pages, em português e inglês, com tema claro e escuro e layout responsivo
+**Orçamento por linguagem natural** · github.com/ClementeRamom777/orcamento-ia · *2026*
+- Pedido em texto livre lido por IA, validado contra o texto e precificado em Python; FastAPI, n8n e 375 testes
+
+**Painel de Produção Industrial** · github.com/ClementeRamom777/painel-producao · *2026*
+- Planilhas de produção sujas viram indicadores confiáveis, com SQLite, relatório de qualidade e 338 testes
 
 ---
 
@@ -61,13 +64,13 @@ Quase cinco anos na indústria gráfica, do chão de produção à área de sist
 
 ## COMPETÊNCIAS
 
-**Desenvolvimento:** Python (pandas, openpyxl) · JavaScript, HTML e CSS · Git e GitHub · Banco de dados relacional
+**Desenvolvimento:** Python (pandas, openpyxl, pytest) · FastAPI · Pydantic · SQLite · Git e GitHub · JavaScript, HTML e CSS
 
-**IA aplicada:** Claude Code e Codex para desenvolvimento assistido, com validação humana · Configuração de assistentes com instruções e contexto (prompt engineering)
+**IA aplicada:** API do Gemini com saída estruturada · Claude Code e Codex, com validação humana · Prompt engineering
 
-**Automação:** Enfocus Switch · Python aplicado a rotinas e tratamento de arquivos
+**Automação:** n8n · Enfocus Switch · Python aplicado a rotinas e tratamento de arquivos
 
-**Dados:** Excel Avançado (57h) · SQL (em formação)
+**Dados:** Excel Avançado (57h)
 
 **ERP e processos:** ERP E-calc · Mapeamento e documentação de processos · Indicadores
 
