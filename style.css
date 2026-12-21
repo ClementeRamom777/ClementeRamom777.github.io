@@ -86,6 +86,9 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7vw,76px);line-
 .proj + .proj{margin-top:64px;padding-top:64px;border-top:1px solid var(--line)}
 .proj h3{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.1;margin-bottom:14px}
 .proj-img{margin:24px 0;border:1px solid var(--line);border-radius:4px}
+.conversa{margin:24px 0;padding:18px 20px;border-left:2px solid var(--accent);background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:0 4px 4px 0;font-size:15px}
+.conversa p + p{margin-top:10px}
+.quem{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--txt-2);margin-bottom:2px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:28px 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);list-style:none}
 .stat-n{display:block;font-family:var(--serif);font-weight:400;font-size:42px;line-height:1}
 .stat-l{display:block;font-size:14px;color:var(--txt-2);margin-top:4px}

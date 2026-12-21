@@ -65,6 +65,29 @@
       <div class="sec-body">
 
         <article class="proj">
+          <h3 data-i18n="p0.t">Orçamento por linguagem natural</h3>
+          <p data-i18n="p0.d">O cliente pede o orçamento em texto livre, como mandaria no WhatsApp. Um modelo de linguagem extrai produto, quantidade, papel e cores; o código valida cada campo contra o texto do cliente e calcula o preço. O que falta ou é ambíguo vira pergunta, nunca suposição.</p>
+          <div class="conversa" aria-label="Exemplo de conversa com o sistema" data-i18n-aria="p0.conv">
+            <p><span class="quem" data-i18n="p0.cli">Cliente</span>Quero 500 folders A4 em couché, 4x4</p>
+            <p><span class="quem" data-i18n="p0.sis">Sistema</span>Entendi 'couché'. Qual: Couché 150g ou Couché 250g?</p>
+            <p><span class="quem" data-i18n="p0.cli">Cliente</span>150</p>
+            <p><span class="quem" data-i18n="p0.sis">Sistema</span>Orçamento: Folder A4 · 500 unidades · Couché 150g · 4x4 · <strong>Preço total: R$ 1.128,19</strong></p>
+          </div>
+          <ul class="stats">
+            <li><span class="stat-n">375</span><span class="stat-l" data-i18n="p0.s1">testes automatizados, nenhum chamando o modelo</span></li>
+            <li><span class="stat-n">3/4</span><span class="stat-l" data-i18n="p0.s2">na prova com pedidos que o prompt nunca viu</span></li>
+            <li><span class="stat-n">0</span><span class="stat-l" data-i18n="p0.s3">contas feitas pelo modelo</span></li>
+          </ul>
+          <ul class="notas">
+            <li data-i18n="p0.n1">O modelo extrai, o código calcula: uma injeção de prompt não consegue mudar o preço.</li>
+            <li data-i18n="p0.n2">Cada campo precisa citar o trecho literal do pedido; o que o modelo inventa é recusado.</li>
+            <li data-i18n="p0.n3">API em FastAPI e fluxo no n8n, sem estado: a conversa vai e volta junto com o pedido.</li>
+          </ul>
+          <p class="stack">Python · FastAPI · Pydantic · Gemini · n8n · pytest</p>
+          <a class="proj-link" href="https://github.com/ClementeRamom777/orcamento-ia" target="_blank" rel="noopener" data-i18n="code">Ver o código →</a>
+        </article>
+
+        <article class="proj">
           <h3 data-i18n="p1.t">Painel de Produção Industrial</h3>
           <p data-i18n="p1.d">Pipeline que transforma planilhas de produção sujas em indicadores confiáveis. Os dados são sintéticos, mas a sujeira é real: onze tipos de erro tirados de planilhas de produção, como a mesma máquina escrita de três jeitos, datas em quatro formatos e a mesma ordem digitada duas vezes. Nenhuma linha some sem registro: cada correção e cada rejeição vão para um relatório com o motivo.</p>
           <img class="proj-img" src="img_painel_producao.png" width="900" height="604" alt="Painel com os indicadores de produção gerados pelo projeto" data-i18n-alt="p1.alt" loading="lazy">
