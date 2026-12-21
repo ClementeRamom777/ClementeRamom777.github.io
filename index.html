@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ramom Clemente · Desenvolvedor Python</title>
+<title>Ramom Clemente · Analista de Sistemas e Desenvolvedor Python</title>
 <meta name="description" content="Ramom Clemente, desenvolvedor Python e analista de sistemas, com quase cinco anos de indústria gráfica.">
 <script>
   // fica aqui, e nao no script.js, porque precisa rodar antes da pagina aparecer
@@ -20,7 +20,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,7 +28,7 @@
 
 <header>
   <div class="wrap top">
-    <a class="brand" href="#" aria-label="Ramom Clemente, voltar ao início"><span class="mono" aria-hidden="true">R</span></a>
+    <a class="brand" href="#" aria-label="Ramom Clemente, voltar ao início"><span class="mono" aria-hidden="true">R<span class="cursor">_</span></span></a>
     <ul class="nav">
       <li><a href="#projetos" data-i18n="nav.proj">Projetos</a></li>
       <li><a href="#experiencia" data-i18n="nav.traj">Experiência</a></li>
@@ -52,8 +52,8 @@
 
   <section class="hero">
     <div class="wrap">
-      <h1 data-i18n="hero.h">Desenvolvedor Python · Automação de processos</h1>
-      <p class="lead" data-i18n="hero.lead">Quase cinco anos na indústria gráfica, de aprendiz de produção a analista de sistemas.</p>
+      <h1 data-i18n="hero.h">Analista de Sistemas · Desenvolvedor Python</h1>
+      <p class="lead" data-i18n="hero.lead">Automação de processos com Python e IA. Quase cinco anos na indústria gráfica, de aprendiz de produção a analista de sistemas.</p>
       <p class="status" data-i18n="hero.status">Barueri, SP · Disponível para vaga júnior ou estágio · Início imediato</p>
     </div>
   </section>
@@ -63,6 +63,7 @@
     <section class="sec" id="projetos" aria-labelledby="projetos-h">
       <h2 class="sec-label" id="projetos-h" data-i18n="sec.proj">Projetos</h2>
       <div class="sec-body">
+        <p class="sec-intro" data-i18n="proj.note">Projetos de estudo, feitos para este portfólio com dados simulados ou públicos. Nenhum foi usado nas empresas onde trabalhei.</p>
 
         <article class="proj">
           <h3 data-i18n="p0.t">Orçamento por linguagem natural</h3>
@@ -73,6 +74,7 @@
             <p><span class="quem" data-i18n="p0.cli">Cliente</span>150</p>
             <p><span class="quem" data-i18n="p0.sis">Sistema</span>Orçamento: Folder A4 · 500 unidades · Couché 150g · 4x4 · <strong>Preço total: R$ 1.128,19</strong></p>
           </div>
+          <img class="proj-img" src="img_orcamento_n8n.png" width="1200" height="534" alt="Fluxo no n8n: webhook, decisão entre pedido novo e continuação, chamada à API e resposta" data-i18n-alt="p0.alt" loading="lazy">
           <ul class="stats">
             <li><span class="stat-n">375</span><span class="stat-l" data-i18n="p0.s1">testes automatizados, nenhum chamando o modelo</span></li>
             <li><span class="stat-n">3/4</span><span class="stat-l" data-i18n="p0.s2">na prova com pedidos que o prompt nunca viu</span></li>
@@ -105,7 +107,6 @@
           <a class="proj-link" href="https://github.com/ClementeRamom777/painel-producao" target="_blank" rel="noopener" data-i18n="code">Ver o código →</a>
         </article>
 
-        <p class="proj-note" data-i18n="proj.note">Projetos de estudo, feitos para este portfólio com dados simulados ou públicos. Nenhum foi usado nas empresas onde trabalhei.</p>
       </div>
     </section>
 

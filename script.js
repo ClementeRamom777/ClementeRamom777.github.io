@@ -5,12 +5,12 @@
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 var EN = {
-  'title':'Ramom Clemente · Python Developer',
+  'title':'Ramom Clemente · Systems Analyst and Python Developer',
   'tema.aria.escuro':'Switch to dark mode','tema.aria.claro':'Switch to light mode',
   'skip':'Skip to content',
   'nav.proj':'Projects','nav.traj':'Experience','nav.contact':'Contact',
-  'hero.h':'Python Developer · Process Automation',
-  'hero.lead':'Almost five years in the printing industry, from production apprentice to systems analyst.',
+  'hero.h':'Systems Analyst · Python Developer',
+  'hero.lead':'Process automation with Python and AI. Almost five years in the printing industry, from production apprentice to systems analyst.',
   'hero.status':'Barueri, Brazil · Available for junior or internship roles · Can start immediately',
   'link.cv':'CV (PDF, in Portuguese)',
   'sec.proj':'Projects',
@@ -18,6 +18,7 @@ var EN = {
   'p0.d':'The customer asks for a quote in free text, the way they would on WhatsApp. A language model extracts product, quantity, paper and colors; the code checks every field against the customer text and calculates the price. Anything missing or ambiguous becomes a question, never a guess.',
   'p0.conv':'Example conversation with the system (in Portuguese, as the customers write)',
   'p0.cli':'Customer','p0.sis':'System',
+  'p0.alt':'n8n flow: webhook, a choice between new request and follow-up, the API call and the reply',
   'p0.s1':'automated tests, none of them calling the model',
   'p0.s2':'on the blind test, with requests the prompt never saw',
   'p0.s3':'calculations done by the model',
