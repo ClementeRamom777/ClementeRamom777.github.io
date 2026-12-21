@@ -56,7 +56,7 @@ var EN = {
   'e1.d':'Jul 2026 – Dec 2028','e2.d':'Jun 2021 – Jun 2023','now':'in progress',
   'e1':'Technology Degree in Digital Games (CST)','e1.o':'· UNINTER, in progress',
   'e2':'Industrial Apprenticeship in Print Production',
-  'e3':'Full Stack Developer with AI program','e4':'Applied AI and agents with Claude','e5':'English, NEW UBEST program',
+  'e3':'Full Stack Developer with AI program','e5':'English, NEW UBEST program',
   'sec.tools':'Tools',
   'tools':'Python (pandas, openpyxl, pytest) · FastAPI · Pydantic · n8n · Gemini API · SQL and SQLite · Git and GitHub · Advanced Excel · Enfocus Switch · E-calc ERP · Claude Code · Codex (ChatGPT)',
   'langs':'Languages: native Portuguese; basic English and Spanish.',
