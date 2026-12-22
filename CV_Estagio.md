@@ -25,7 +25,7 @@ Quase cinco anos na indústria gráfica, do chão de produção à área de sist
 
 **Analista de Sistemas Jr.** · Gráfica Forma Certa Digital — Barueri, SP · *dez/2024 – jun/2026*
 - Script em Python, gerado com IA e validado, que cruzava os códigos de produto da logística com os cadastrados na automação: cerca de 200 itens sem etiqueta identificados nas duas primeiras semanas
-- Automação do controle de reimpressões no Enfocus Switch (Python + regras do fluxo), testada sem parar a produção e mantida em uso após minha saída
+- Automação do controle de reimpressões, que antes não existia, no Enfocus Switch (Python + regras do fluxo), testada sem parar a produção
 - Manutenção e extensão de 5 fluxos automatizados no Enfocus Switch, com scripts em Python
 - Dashboard de acompanhamento de pedidos (gerados, enviados e não mapeados) e relatórios operacionais em Excel avançado
 - Suporte ao ERP E-calc: registro, triagem e acompanhamento de demandas até a resolução, com documentação dos procedimentos
